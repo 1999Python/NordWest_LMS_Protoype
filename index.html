@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="NordWest Business School Learning Management System">
+          <link rel="stylesheet" href="../css/style.css">
+
+
+    <title>Sign In | NordWest Business School</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="js/app.js" defer></script>
+</head>
+
+<body class="login-page">
+
+    <main class="login-layout">
+
+        <!-- University branding -->
+
+        <section class="login-hero">
+
+            <div class="university-brand">
+
+                <div class="brand-name">
+                    NordWest
+                    <span class="brand-symbol">◆</span>
+                </div>
+
+                <div class="brand-subtitle">
+                    Business School
+                </div>
+
+            </div>
+
+            <div class="hero-content">
+
+                <p class="eyebrow">
+                    Welcome to your digital campus
+                </p>
+
+                <h1>
+                    Your academic journey, connected.
+                </h1>
+
+                <p class="hero-description">
+                    One platform for learning, teaching
+                    and academic achievement.
+                </p>
+
+                <div class="service-labels">
+
+                    <span>meetMyStudent</span>
+                    <span>teachMyStudent</span>
+                    <span>testMyStudent</span>
+                    <span>gradeMyStudent</span>
+
+                </div>
+
+            </div>
+
+            <footer class="hero-footer">
+                NordWest Business School · Germany
+            </footer>
+
+        </section>
+
+
+        <!-- Login form -->
+
+        <section class="login-section">
+
+            <div class="login-card">
+
+                <p class="card-label">
+                    NordWest LMS
+                </p>
+
+                <h2>Welcome back</h2>
+
+                <p class="muted">
+                    Sign in to your academic portal.
+                </p>
+
+                <form id="loginForm">
+
+                    <div class="form-group">
+
+                        <label for="email">
+                            Email address
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="name@nordwest.example"
+                            autocomplete="username"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="password">
+                            Password
+                        </label>
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Enter demo password"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                id="togglePassword"
+                                class="password-toggle"
+                                aria-controls="password"
+                                aria-pressed="false"
+                            >
+                                Show
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <p id="loginMessage"
+                       class="login-message"
+                       role="alert"
+                       hidden>
+                    </p>
+
+                    <button type="submit"
+                            class="primary-button">
+                        Sign in
+                    </button>
+
+                </form>
+
+
+                <!-- Demonstration account selector -->
+
+                <div class="demo-section">
+
+                    <h3>Explore demonstration accounts</h3>
+
+                    <p class="muted">
+                        Select a role to automatically fill
+                        in its demonstration credentials.
+                    </p>
+
+                    <label for="demoRole">
+                        Demonstration role
+                    </label>
+
+                    <select id="demoRole">
+
+                        <option value="">
+                            Select a role
+                        </option>
+
+                        <option value="student">
+                            Student
+                        </option>
+
+                        <option value="lecturer">
+                            Lecturer
+                        </option>
+
+                        <option value="exam">
+                            Examination Office
+                        </option>
+
+                        <option value="academic">
+                            Academic Administration
+                        </option>
+
+                        <option value="it">
+                            IT Administration
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="prototype-notice">
+
+                    Academic prototype using fictional
+                    accounts. Do not enter real university
+                    credentials.
+
+                </div>
+
+            </div>
+
+            <footer class="login-footer">
+                &copy; 2026 NordWest Business School
+            </footer>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

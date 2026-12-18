@@ -1,0 +1,570 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Academic Administration | NordWest LMS</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <script src="../js/app.js" defer></script>
+
+</head>
+
+<body class="portal-page" data-role="academic">
+
+    <div class="portal-layout">
+
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+
+                <div class="brand-name">
+                    NordWest
+                    <span class="brand-symbol">◆</span>
+                </div>
+
+                <div class="brand-subtitle">
+                    Business School
+                </div>
+
+            </div>
+
+            <p class="nav-heading">
+                Administration portal
+            </p>
+
+            <nav class="sidebar-nav"
+                 aria-label="Administration navigation">
+
+                <p class="nav-heading">
+                    Academic administration
+                </p>
+
+                <a href="#administrationOverview"
+                   class="active">
+                    Administration overview
+                </a>
+
+                <a href="#academicStudentDirectory">
+                    Student directory
+                </a>
+
+                <a href="#academicCourseCatalogue">
+                    Course catalogue
+                </a>
+
+                <a href="#academicEnrolmentManagement">
+                    Enrolment management
+                </a>
+
+                <a href="#academicProgressSection">
+                    Academic progress
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                NordWest LMS<br>
+                Academic prototype
+            </div>
+
+        </aside>
+
+        <main class="portal-main">
+
+            <header class="portal-header">
+
+                <div class="header-title">
+                    Academic Administration
+                </div>
+
+                <div class="header-account">
+
+                    <div class="user-avatar"
+                         aria-hidden="true">
+                        JW
+                    </div>
+
+                    <div class="account-details">
+
+                        <strong data-user-name></strong>
+
+                        <span>Academic administrator</span>
+
+                    </div>
+
+                    <button type="button"
+                            class="outline-button"
+                            data-logout>
+                        Sign out
+                    </button>
+
+                </div>
+
+            </header>
+
+            <div class="portal-content">
+
+                <nav class="breadcrumb"
+                     aria-label="Breadcrumb">
+
+                    <span>Administration</span>
+
+                    <span>/</span>
+
+                    <span aria-current="page">
+                        Academic administration
+                    </span>
+
+                </nav>
+
+                <div class="page-heading"
+                     id="administrationOverview">
+
+                    <h1>Academic administration</h1>
+
+                    <p>
+                        Manage student enrolments and
+                        monitor academic participation
+                        across NordWest Business School.
+                    </p>
+
+                </div>
+
+                <section class="welcome-banner">
+
+                    <p class="eyebrow">
+                        Academic administration
+                    </p>
+
+                    <h1>Welcome, Julia</h1>
+
+                    <p>
+                        Support effective academic operations
+                        through coordinated student records,
+                        course enrolments and academic monitoring.
+                    </p>
+
+                    <p class="welcome-date">
+                        Academic year 2026–2027 · Semester 1
+                    </p>
+
+                </section>
+
+                <!-- Administration statistics -->
+
+                <section class="stats-grid">
+
+                    <article class="stat-card">
+
+                        <span>Registered students</span>
+
+                        <strong id="adminStudentCount">0</strong>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <span>Available courses</span>
+
+                        <strong id="adminCourseCount">0</strong>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <span>Active enrolments</span>
+
+                        <strong id="adminEnrolmentCount">0</strong>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <span>Completed coursework sets</span>
+
+                        <strong id="adminCompletedCourseCount">
+                            0
+                        </strong>
+
+                    </article>
+
+                </section>
+
+                <!-- Student directory -->
+
+                <section class="content-card admin-section"
+                         id="academicStudentDirectory">
+
+                    <h2>Student directory</h2>
+
+                    <p class="muted">
+                        View registered student accounts
+                        and their academic participation.
+                    </p>
+
+                    <div class="form-group">
+
+                        <label for="adminStudentSearch">
+                            Search students
+                        </label>
+
+                        <input type="search"
+                               id="adminStudentSearch"
+                               placeholder="Student name, ID or email">
+
+                    </div>
+
+                    <div id="adminStudentList"></div>
+
+                    <div id="adminStudentEmpty"
+                         class="empty-state"
+                         hidden>
+
+                        <h3>No matching students</h3>
+
+                        <p>
+                            Try changing your search.
+                        </p>
+
+                    </div>
+
+                </section>
+
+                <!-- Course catalogue -->
+
+                <section class="content-card admin-section"
+                         id="academicCourseCatalogue">
+
+                    <h2>Course catalogue</h2>
+
+                    <p class="muted">
+                        Monitor available courses,
+                        assigned lecturers and enrolments.
+                    </p>
+
+                    <div class="results-filters">
+
+                        <div class="form-group">
+
+                            <label for="adminCourseSearch">
+                                Search courses
+                            </label>
+
+                            <input type="search"
+                                   id="adminCourseSearch"
+                                   placeholder="Course code, name or lecturer">
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="adminCourseFilter">
+                                Enrolment status
+                            </label>
+
+                            <select id="adminCourseFilter">
+
+                                <option value="all">
+                                    All courses
+                                </option>
+
+                                <option value="enrolled">
+                                    Courses with students
+                                </option>
+
+                                <option value="empty">
+                                    Courses without students
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <div id="adminCourseList"></div>
+
+                    <div id="adminCourseEmpty"
+                         class="empty-state"
+                         hidden>
+
+                        <h3>No matching courses</h3>
+
+                        <p>
+                            Try changing the course filters.
+                        </p>
+
+                    </div>
+
+                </section>
+
+                <!-- Enrolment management -->
+
+                <section class="content-card admin-section"
+                         id="academicEnrolmentManagement">
+
+                    <h2>Enrolment management</h2>
+
+                    <p class="muted">
+                        Associate registered students with
+                        available academic courses.
+                    </p>
+
+                    <form id="adminEnrolmentForm">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+
+                                <label for="adminEnrolmentStudent">
+                                    Select student
+                                </label>
+
+                                <select id="adminEnrolmentStudent"
+                                        required>
+
+                                    <option value="">
+                                        Choose a student
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="adminEnrolmentCourse">
+                                    Select course
+                                </label>
+
+                                <select id="adminEnrolmentCourse"
+                                        required>
+
+                                    <option value="">
+                                        Choose a course
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                        <div class="marking-confirmation">
+
+                            <label>
+
+                                <input type="checkbox"
+                                       id="confirmAdminEnrolment"
+                                       required>
+
+                                I confirm that this student
+                                is authorised to enrol in
+                                the selected course.
+
+                            </label>
+
+                        </div>
+
+                        <div class="form-actions">
+
+                            <button type="submit"
+                                    class="primary-button compact-button">
+                                Confirm enrolment
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                    <p id="adminEnrolmentFeedback"
+                       class="feedback-message"
+                       role="status"
+                       hidden></p>
+
+                    <h3 class="admin-subheading">
+                        Current enrolments
+                    </h3>
+
+                    <div class="form-group">
+
+                        <label for="adminEnrolmentFilter">
+                            Filter by course
+                        </label>
+
+                        <select id="adminEnrolmentFilter">
+
+                            <option value="all">
+                                All courses
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div id="adminEnrolmentList"></div>
+
+                    <div id="adminEnrolmentEmpty"
+                         class="empty-state"
+                         hidden>
+
+                        <h3>No enrolments found</h3>
+
+                        <p>
+                            No student enrolments match
+                            the selected course.
+                        </p>
+
+                    </div>
+
+                </section>
+
+                <!-- Academic progress -->
+
+                <section class="content-card admin-section"
+                         id="academicProgressSection">
+
+                    <h2>Student academic progress</h2>
+
+                    <p class="muted">
+                        Monitor coursework completion,
+                        examination eligibility and
+                        published academic performance.
+                    </p>
+
+                    <div class="form-group">
+
+                        <label for="adminProgressStudent">
+                            Select student
+                        </label>
+
+                        <select id="adminProgressStudent">
+
+                            <option value="">
+                                Choose a student
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div id="adminProgressDetails"
+                         hidden>
+
+                        <div class="result-detail-summary">
+
+                            <div>
+
+                                <span>Enrolled courses</span>
+
+                                <strong id="adminProgressCourses">
+                                    0
+                                </strong>
+
+                            </div>
+
+                            <div>
+
+                                <span>Published assessments</span>
+
+                                <strong id="adminProgressResults">
+                                    0
+                                </strong>
+
+                            </div>
+
+                            <div>
+
+                                <span>Average published result</span>
+
+                                <strong id="adminProgressAverage">
+                                    —
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                        <div id="adminProgressList"></div>
+
+                    </div>
+
+                    <div id="adminProgressEmpty"
+                         class="empty-state">
+
+                        <h3>Select a student</h3>
+
+                        <p>
+                            Academic progress will appear
+                            after selecting a student.
+                        </p>
+
+                    </div>
+
+                </section>
+
+                <section class="information-panel">
+
+                    <h3>Academic administration responsibilities</h3>
+
+                    <p>
+                        Academic administrators manage
+                        student participation and course
+                        enrolments while maintaining
+                        the integrity of academic records.
+                    </p>
+
+                    <p>
+                        Existing assessment records and
+                        examination participation must
+                        be protected when considering
+                        enrolment changes.
+                    </p>
+
+                </section>
+
+                <section class="privacy-notice">
+
+                    <h3>Academic record protection</h3>
+
+                    <p>
+                        This interface provides administrative
+                        access to academic participation
+                        information and published results.
+                    </p>
+
+                    <p>
+                        Lecturer marking, grade modification
+                        and examination assessment remain
+                        separate responsibilities.
+                    </p>
+
+                </section>
+
+                <footer class="portal-footer">
+
+                    NordWest Business School · 2026–2027
+
+                    <br>
+
+                    Academic prototype · Fictional records
+
+                </footer>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

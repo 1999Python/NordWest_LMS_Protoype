@@ -1,0 +1,569 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Course Management | NordWest LMS</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <script src="../js/app.js" defer></script>
+
+</head>
+
+<body class="portal-page" data-role="lecturer">
+
+    <div class="portal-layout">
+
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+
+                <div class="brand-name">
+                    NordWest
+                    <span class="brand-symbol">◆</span>
+                </div>
+
+                <div class="brand-subtitle">
+                    Business School
+                </div>
+
+            </div>
+
+            <p class="nav-heading">Lecturer portal</p>
+
+            <nav class="sidebar-nav"
+                 aria-label="Lecturer navigation">
+
+                <a href="../Role-based dashboards/lecturer-dashboard.html">
+                    Dashboard
+                </a>
+
+                <p class="nav-heading">meetMyStudent</p>
+
+                <a href="../meetMyStudent/notifications.html">
+                    Notifications
+                </a>
+
+                <a href="../meetMyStudent/support.html">
+                    Academic support
+                </a>
+
+                <p class="nav-heading">teachMyStudent</p>
+
+                <a href="manage-courses.html"
+                   class="active"
+                   aria-current="page">
+                    Course management
+                </a>
+
+                <a href="materials.html">
+                    Learning materials
+                </a>
+
+                <a href="manage-assignments.html">
+                    Manage assignments
+                </a>
+
+                <a href="online-classes.html">
+                    Online classes
+                </a>
+
+                <p class="nav-heading">testMyStudent</p>
+
+                <a href="../testMyStudent/manage-exams.html">
+                    Manage examinations
+                </a>
+
+                <p class="nav-heading">gradeMyStudent</p>
+
+                <a href="../gradeMyStudent/marking.html">
+                    Mark submissions
+                </a>
+
+                <a href="../gradeMyStudent/manage-grades.html">
+                    Manage grades
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                NordWest LMS<br>
+                Academic prototype
+            </div>
+
+        </aside>
+
+
+        <main class="portal-main">
+
+            <header class="portal-header">
+
+                <div class="header-title">
+                    Course Management
+                </div>
+
+                <div class="header-account">
+
+                    <div class="user-avatar"
+                         aria-hidden="true">
+                        AM
+                    </div>
+
+                    <div class="account-details">
+
+                        <strong data-user-name>
+                            Anna Müller
+                        </strong>
+
+                        <span>Lecturer</span>
+
+                    </div>
+
+                    <button type="button"
+                            class="outline-button"
+                            data-logout>
+                        Sign out
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <div class="portal-content">
+
+                <nav class="breadcrumb"
+                     aria-label="Breadcrumb">
+
+                    <a href="../Role-based dashboards/lecturer-dashboard.html">
+                        Dashboard
+                    </a>
+
+                    <span>/</span>
+                    <span>teachMyStudent</span>
+                    <span>/</span>
+
+                    <span aria-current="page">
+                        Course management
+                    </span>
+
+                </nav>
+
+
+                <div class="page-heading">
+
+                    <h1>Course management</h1>
+
+                    <p>
+                        Manage academic courses, student enrolments
+                        and coursework progress.
+                    </p>
+
+                </div>
+
+
+                <section class="welcome-banner">
+
+                    <p class="eyebrow">
+                        teachMyStudent
+                    </p>
+
+                    <h1>Empowering academic excellence</h1>
+
+                    <p>
+                        Organise your courses and support students
+                        throughout their academic journey.
+                    </p>
+
+                    <p class="welcome-date">
+                        Academic year 2026–2027
+                    </p>
+
+                </section>
+
+
+                <!-- Course statistics -->
+
+                <section class="stats-grid">
+
+                    <article class="stat-card">
+
+                        <span>Assigned courses</span>
+
+                        <strong id="managedCourseCount">0</strong>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <span>Enrolled students</span>
+
+                        <strong id="managedStudentCount">0</strong>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <span>Total enrolments</span>
+
+                        <strong id="managedEnrolmentCount">0</strong>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <span>Completed coursework</span>
+
+                        <strong id="managedCompletionCount">0</strong>
+
+                    </article>
+
+                </section>
+
+
+                <!-- Create and edit course form -->
+
+                <section class="content-card"
+                         id="courseManagementSection">
+
+                    <h2 id="courseFormHeading">
+                        Create a new course
+                    </h2>
+
+                    <p class="muted">
+                        Enter the academic information for a course.
+                    </p>
+
+                    <form id="courseManagementForm">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+
+                                <label for="manageCourseCode">
+                                    Course code
+                                </label>
+
+                                <input type="text"
+                                       id="manageCourseCode"
+                                       maxlength="10"
+                                       required
+                                       placeholder="e.g. MKT104">
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="manageCourseName">
+                                    Course name
+                                </label>
+
+                                <input type="text"
+                                       id="manageCourseName"
+                                       maxlength="100"
+                                       required
+                                       placeholder="Enter course name">
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="manageCourseSemester">
+                                    Semester
+                                </label>
+
+                                <select id="manageCourseSemester"
+                                        required>
+
+                                    <option value="1">Semester 1</option>
+                                    <option value="2">Semester 2</option>
+                                    <option value="3">Semester 3</option>
+                                    <option value="4">Semester 4</option>
+                                    <option value="5">Semester 5</option>
+                                    <option value="6">Semester 6</option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="manageCourseCredits">
+                                    ECTS credits
+                                </label>
+
+                                <input type="number"
+                                       id="manageCourseCredits"
+                                       min="1"
+                                       max="30"
+                                       value="5"
+                                       required>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="manageCourseDescription">
+                                Course description
+                            </label>
+
+                            <textarea id="manageCourseDescription"
+                                      rows="4"
+                                      maxlength="500"
+                                      required
+                                      placeholder="Describe the course and its learning objectives"></textarea>
+
+                        </div>
+
+
+                        <div class="form-actions">
+
+                            <button type="submit"
+                                    id="saveManagedCourse"
+                                    class="primary-button compact-button">
+                                Create course
+                            </button>
+
+                            <button type="reset"
+                                    class="outline-button">
+                                Clear form
+                            </button>
+
+                        </div>
+
+
+                        <p id="courseManagementFeedback"
+                           class="feedback-message"
+                           role="status"
+                           aria-live="polite"
+                           hidden>
+                        </p>
+
+                    </form>
+
+                </section>
+
+
+                <!-- Course catalogue -->
+
+                <h2 class="section-heading">
+                    Your academic courses
+                </h2>
+
+                <section class="content-card">
+
+                    <h2>Assigned courses</h2>
+
+                    <div class="notification-filters">
+
+                        <div class="form-group">
+
+                            <label for="managedCourseSearch">
+                                Search courses
+                            </label>
+
+                            <input type="search"
+                                   id="managedCourseSearch"
+                                   placeholder="Course name or code">
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="managedCourseFilter">
+                                Enrolment status
+                            </label>
+
+                            <select id="managedCourseFilter">
+
+                                <option value="all">
+                                    All courses
+                                </option>
+
+                                <option value="enrolled">
+                                    With enrolled students
+                                </option>
+
+                                <option value="empty">
+                                    No enrolled students
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <p id="managedCourseResultCount"
+                       class="muted"
+                       aria-live="polite">
+                    </p>
+
+                    <div id="managedCourseList"
+                         class="course-grid">
+                    </div>
+
+
+                    <div id="managedCourseEmptyState"
+                         class="empty-state"
+                         hidden>
+
+                        <div class="empty-state-symbol">?</div>
+
+                        <h3>No matching courses</h3>
+
+                        <p>
+                            Try changing your search or filters.
+                        </p>
+
+                        <button type="button"
+                                id="resetManagedCourseFilters"
+                                class="outline-button">
+                            Clear filters
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Student enrolment management -->
+
+                <section class="content-card enrolment-panel"
+                         id="courseEnrolmentPanel"
+                         hidden>
+
+                    <div class="notification-toolbar">
+
+                        <h2>Student enrolment management</h2>
+
+                        <button type="button"
+                                id="closeEnrolmentPanel"
+                                class="outline-button">
+                            Close
+                        </button>
+
+                    </div>
+
+                    <span class="material-course-label"
+                          id="enrolmentCourseCode">
+                    </span>
+
+                    <h3 id="enrolmentCourseName"></h3>
+
+
+                    <form id="courseEnrolmentForm">
+
+                        <div class="form-group">
+
+                            <label for="enrolmentStudent">
+                                Select student
+                            </label>
+
+                            <select id="enrolmentStudent"
+                                    required>
+                            </select>
+
+                        </div>
+
+                        <button type="submit"
+                                id="enrolStudentButton"
+                                class="primary-button compact-button">
+                            Enrol student
+                        </button>
+
+                    </form>
+
+
+                    <p id="enrolmentFeedback"
+                       class="feedback-message"
+                       role="status"
+                       aria-live="polite"
+                       hidden>
+                    </p>
+
+
+                    <h3 class="section-heading">
+                        Enrolled students
+                    </h3>
+
+                    <div id="enrolledStudentList"></div>
+
+
+                    <div id="enrolledStudentEmptyState"
+                         class="empty-state"
+                         hidden>
+
+                        <h3>No enrolled students</h3>
+
+                        <p>
+                            Students can be added using the
+                            enrolment form above.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <section class="information-panel">
+
+                    <h3>Academic administration</h3>
+
+                    <p>
+                        Course information and enrolments should
+                        be maintained accurately. Only authorised
+                        personnel should manage academic records.
+                    </p>
+
+                    <p>
+                        Coursework completion is reviewed through
+                        the relevant academic assessment processes.
+                    </p>
+
+                </section>
+
+
+                <section class="privacy-notice">
+
+                    <h3>Prototype information</h3>
+
+                    <p>
+                        Course and enrolment changes are stored
+                        locally in the browser. All student and
+                        lecturer records are fictional.
+                    </p>
+
+                </section>
+
+
+                <footer class="portal-footer">
+
+                    NordWest Business School · 2026–2027
+
+                    <br>
+
+                    Academic prototype · Fictional records
+
+                </footer>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,569 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Online Classes | NordWest LMS</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <script src="../js/app.js" defer></script>
+
+</head>
+
+<body class="portal-page" data-role="student,lecturer">
+
+    <div class="portal-layout">
+
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+
+                <div class="brand-name">
+                    NordWest
+                    <span class="brand-symbol">◆</span>
+                </div>
+
+                <div class="brand-subtitle">
+                    Business School
+                </div>
+
+            </div>
+
+            <p class="nav-heading"
+               id="notificationPortalRole">
+                Academic portal
+            </p>
+
+            <nav class="sidebar-nav"
+                 id="notificationNavigation"
+                 aria-label="Academic navigation">
+            </nav>
+
+            <div class="sidebar-footer">
+                NordWest LMS<br>
+                Academic prototype
+            </div>
+
+        </aside>
+
+
+        <main class="portal-main">
+
+            <header class="portal-header">
+
+                <div class="header-title">
+                    Online Classes
+                </div>
+
+                <div class="header-account">
+
+                    <div class="user-avatar"
+                         id="notificationAvatar"
+                         aria-hidden="true">
+                    </div>
+
+                    <div class="account-details">
+
+                        <strong data-user-name></strong>
+
+                        <span id="notificationAccountRole"></span>
+
+                    </div>
+
+                    <button type="button"
+                            class="outline-button"
+                            data-logout>
+                        Sign out
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <div class="portal-content">
+
+                <nav class="breadcrumb"
+                     aria-label="Breadcrumb">
+
+                    <a id="notificationDashboardLink"
+                       href="../index.html">
+                        Dashboard
+                    </a>
+
+                    <span>/</span>
+                    <span>teachMyStudent</span>
+                    <span>/</span>
+
+                    <span aria-current="page">
+                        Online classes
+                    </span>
+
+                </nav>
+
+
+                <div class="page-heading">
+
+                    <h1>Online classes</h1>
+
+                    <p id="onlineClassDescription">
+                        Connect with your academic community.
+                    </p>
+
+                </div>
+
+
+                <section class="welcome-banner">
+
+                    <p class="eyebrow">
+                        teachMyStudent
+                    </p>
+
+                    <h1>Learning beyond the classroom</h1>
+
+                    <p>
+                        Participate in virtual lectures, seminars
+                        and academic discussions through
+                        Microsoft Teams.
+                    </p>
+
+                    <p class="welcome-date">
+                        Academic year 2026–2027 · Semester 1
+                    </p>
+
+                </section>
+
+
+                <!-- Microsoft Teams information -->
+
+                <section class="teams-integration-banner">
+
+                    <div class="teams-symbol"
+                         aria-hidden="true">
+                        T
+                    </div>
+
+                    <div class="teams-integration-content">
+
+                        <h3>Microsoft Teams</h3>
+
+                        <p>
+                            Online learning and academic collaboration.
+                            Meeting links are provided by your lecturer.
+                        </p>
+
+                    </div>
+
+                    <a href="https://teams.microsoft.com/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="outline-button">
+                        Open Microsoft Teams ↗
+                    </a>
+
+                </section>
+
+
+                <!-- Class statistics -->
+
+                <section class="stats-grid">
+
+                    <article class="stat-card">
+
+                        <span>Upcoming classes</span>
+
+                        <strong id="upcomingClassCount">0</strong>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <span>In progress</span>
+
+                        <strong id="liveClassCount">0</strong>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <span>Past classes</span>
+
+                        <strong id="pastClassCount">0</strong>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <span>Cancelled classes</span>
+
+                        <strong id="cancelledClassCount">0</strong>
+
+                    </article>
+
+                </section>
+
+
+                <!-- Lecturer scheduling form -->
+
+                <section class="content-card"
+                         id="classSchedulingSection"
+                         hidden>
+
+                    <h2 id="classFormHeading">
+                        Schedule an online class
+                    </h2>
+
+                    <p class="muted">
+                        Create or update a virtual learning session
+                        for one of your assigned courses.
+                    </p>
+
+                    <form id="onlineClassForm">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+
+                                <label for="classCourse">
+                                    Course
+                                </label>
+
+                                <select id="classCourse"
+                                        required>
+                                </select>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="classType">
+                                    Class type
+                                </label>
+
+                                <select id="classType"
+                                        required>
+
+                                    <option value="">
+                                        Select class type
+                                    </option>
+
+                                    <option value="Lecture">
+                                        Lecture
+                                    </option>
+
+                                    <option value="Seminar">
+                                        Seminar
+                                    </option>
+
+                                    <option value="Tutorial">
+                                        Tutorial
+                                    </option>
+
+                                    <option value="Consultation">
+                                        Consultation
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="classTitle">
+                                Class title
+                            </label>
+
+                            <input type="text"
+                                   id="classTitle"
+                                   maxlength="100"
+                                   required
+                                   placeholder="Enter class title">
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="classDescription">
+                                Class description
+                            </label>
+
+                            <textarea id="classDescription"
+                                      rows="3"
+                                      maxlength="500"
+                                      required
+                                      placeholder="Describe the session"></textarea>
+
+                        </div>
+
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+
+                                <label for="classDate">
+                                    Class date
+                                </label>
+
+                                <input type="date"
+                                       id="classDate"
+                                       required>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="classTime">
+                                    Start time (Germany)
+                                </label>
+
+                                <input type="time"
+                                       id="classTime"
+                                       required>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="classDuration">
+                                    Duration (minutes)
+                                </label>
+
+                                <input type="number"
+                                       id="classDuration"
+                                       min="15"
+                                       max="240"
+                                       value="60"
+                                       required>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="classMeetingLink">
+                                    Microsoft Teams link
+                                </label>
+
+                                <input type="url"
+                                       id="classMeetingLink"
+                                       placeholder="https://teams.microsoft.com/..."
+                                       required>
+
+                            </div>
+
+                        </div>
+
+
+                        <p class="muted">
+                            All class dates and times are displayed
+                            using the Europe/Berlin time zone.
+                        </p>
+
+
+                        <div class="form-actions">
+
+                            <button type="submit"
+                                    id="saveOnlineClass"
+                                    class="primary-button compact-button">
+                                Schedule class
+                            </button>
+
+                            <button type="reset"
+                                    class="outline-button">
+                                Clear form
+                            </button>
+
+                        </div>
+
+
+                        <p id="classFormFeedback"
+                           class="feedback-message"
+                           role="status"
+                           aria-live="polite"
+                           hidden>
+                        </p>
+
+                    </form>
+
+                </section>
+
+
+                <!-- Class catalogue -->
+
+                <h2 class="section-heading">
+                    Academic class schedule
+                </h2>
+
+                <section class="content-card">
+
+                    <h2>Scheduled online classes</h2>
+
+                    <div class="material-filters">
+
+                        <div class="form-group">
+
+                            <label for="onlineClassSearch">
+                                Search classes
+                            </label>
+
+                            <input type="search"
+                                   id="onlineClassSearch"
+                                   placeholder="Class title or course">
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="onlineClassCourseFilter">
+                                Course
+                            </label>
+
+                            <select id="onlineClassCourseFilter">
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="onlineClassStatusFilter">
+                                Class status
+                            </label>
+
+                            <select id="onlineClassStatusFilter">
+
+                                <option value="all">
+                                    All classes
+                                </option>
+
+                                <option value="upcoming">
+                                    Upcoming
+                                </option>
+
+                                <option value="live">
+                                    In progress
+                                </option>
+
+                                <option value="past">
+                                    Past
+                                </option>
+
+                                <option value="cancelled">
+                                    Cancelled
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <p id="onlineClassResultCount"
+                       class="muted"
+                       aria-live="polite">
+                    </p>
+
+
+                    <p id="onlineClassActionFeedback"
+                       class="feedback-message"
+                       role="status"
+                       hidden>
+                    </p>
+
+
+                    <div id="onlineClassList"></div>
+
+
+                    <div id="onlineClassEmptyState"
+                         class="empty-state"
+                         hidden>
+
+                        <div class="empty-state-symbol">?</div>
+
+                        <h3>No matching online classes</h3>
+
+                        <p>
+                            Try changing your search or filters.
+                        </p>
+
+                        <button type="button"
+                                id="resetOnlineClassFilters"
+                                class="outline-button">
+                            Clear filters
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <section class="information-panel">
+
+                    <h3>Preparing for an online class</h3>
+
+                    <p>
+                        Ensure that you have a stable internet
+                        connection, a working microphone and access
+                        to Microsoft Teams before your session.
+                    </p>
+
+                    <p>
+                        Students should join their scheduled
+                        sessions on time and follow appropriate
+                        academic conduct.
+                    </p>
+
+                </section>
+
+
+                <section class="privacy-notice">
+
+                    <h3>Prototype integration</h3>
+
+                    <p>
+                        This prototype demonstrates scheduling
+                        and access to external Microsoft Teams links.
+                        It does not automatically create Teams meetings,
+                        synchronise calendars or record attendance.
+                        Demonstration links open the Teams platform
+                        rather than a live university meeting.
+                    </p>
+
+                </section>
+
+
+                <footer class="portal-footer">
+
+                    NordWest Business School · 2026–2027
+
+                    <br>
+
+                    Academic prototype · Fictional records
+
+                </footer>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

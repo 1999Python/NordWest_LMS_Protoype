@@ -1,0 +1,617 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Grade Management | NordWest LMS</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/app.js" defer></script>
+</head>
+
+<body class="portal-page" data-role="lecturer">
+
+    <div class="portal-layout">
+
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+                <div class="brand-name">
+                    NordWest
+                    <span class="brand-symbol">◆</span>
+                </div>
+                <div class="brand-subtitle">
+                    Business School
+                </div>
+            </div>
+
+            <p class="nav-heading">Lecturer portal</p>
+
+            <nav class="sidebar-nav"
+                 aria-label="Lecturer navigation">
+
+                <a href="../Role-based dashboards/lecturer-dashboard.html">
+                    Dashboard
+                </a>
+
+                <p class="nav-heading">meetMyStudent</p>
+
+                <a href="../meetMyStudent/notifications.html">
+                    Notifications
+                </a>
+
+                <a href="../meetMyStudent/support.html">
+                    Academic support
+                </a>
+
+                <p class="nav-heading">teachMyStudent</p>
+
+                <a href="../teachMyStudent/manage-courses.html">
+                    Course management
+                </a>
+
+                <a href="../teachMyStudent/materials.html">
+                    Learning materials
+                </a>
+
+                <a href="../teachMyStudent/manage-assignments.html">
+                    Manage assignments
+                </a>
+
+                <a href="../teachMyStudent/online-classes.html">
+                    Online classes
+                </a>
+
+                <p class="nav-heading">testMyStudent</p>
+
+                <a href="../testMyStudent/manage-exams.html">
+                    Manage examinations
+                </a>
+
+                <p class="nav-heading">gradeMyStudent</p>
+
+                <a href="marking.html">
+                    Mark submissions
+                </a>
+
+                <a href="manage-grades.html"
+                   class="active"
+                   aria-current="page">
+                    Manage grades
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                NordWest LMS<br>
+                Academic prototype
+            </div>
+
+        </aside>
+
+        <main class="portal-main">
+
+            <header class="portal-header">
+
+                <div class="header-title">
+                    Grade Management
+                </div>
+
+                <div class="header-account">
+
+                    <div class="user-avatar"
+                         aria-hidden="true">
+                        AM
+                    </div>
+
+                    <div class="account-details">
+                        <strong data-user-name></strong>
+                        <span>Lecturer</span>
+                    </div>
+
+                    <button type="button"
+                            class="outline-button"
+                            data-logout>
+                        Sign out
+                    </button>
+
+                </div>
+
+            </header>
+
+            <div class="portal-content">
+
+                <nav class="breadcrumb"
+                     aria-label="Breadcrumb">
+
+                    <a href="../Role-based dashboards/lecturer-dashboard.html">
+                        Dashboard
+                    </a>
+
+                    <span>/</span>
+                    <span>gradeMyStudent</span>
+                    <span>/</span>
+
+                    <span aria-current="page">
+                        Manage grades
+                    </span>
+
+                </nav>
+
+                <div class="page-heading">
+
+                    <h1>Grade management</h1>
+
+                    <p>
+                        Review, approve and publish academic
+                        results through a controlled
+                        assessment workflow.
+                    </p>
+
+                </div>
+
+                <section class="welcome-banner">
+
+                    <p class="eyebrow">gradeMyStudent</p>
+
+                    <h1>Deliver accurate academic results</h1>
+
+                    <p>
+                        Ensure that assessment results are
+                        reviewed and approved before being
+                        released to students.
+                    </p>
+
+                    <p class="welcome-date">
+                        Academic year 2026–2027 · Semester 1
+                    </p>
+
+                </section>
+
+                <!-- Grade statistics -->
+
+                <section class="stats-grid">
+
+                    <article class="stat-card">
+                        <span>Total assessments</span>
+                        <strong id="gradeTotalCount">0</strong>
+                    </article>
+
+                    <article class="stat-card">
+                        <span>Awaiting approval</span>
+                        <strong id="gradeReviewedCount">0</strong>
+                    </article>
+
+                    <article class="stat-card">
+                        <span>Approved for publication</span>
+                        <strong id="gradeApprovedCount">0</strong>
+                    </article>
+
+                    <article class="stat-card">
+                        <span>Published results</span>
+                        <strong id="gradePublishedCount">0</strong>
+                    </article>
+
+                </section>
+
+                <!-- Publication workflow -->
+
+                <section class="content-card">
+
+                    <h2>Result publication workflow</h2>
+
+                    <div class="grade-workflow">
+
+                        <article>
+                            <span class="grade-workflow-number">1</span>
+                            <h3>Review</h3>
+                            <p>
+                                Complete assessment marking
+                                and academic feedback.
+                            </p>
+                        </article>
+
+                        <article>
+                            <span class="grade-workflow-number">2</span>
+                            <h3>Approve</h3>
+                            <p>
+                                Verify the accuracy of
+                                awarded marks and feedback.
+                            </p>
+                        </article>
+
+                        <article>
+                            <span class="grade-workflow-number">3</span>
+                            <h3>Publish</h3>
+                            <p>
+                                Release the approved result
+                                to the student's account.
+                            </p>
+                        </article>
+
+                    </div>
+
+                </section>
+
+                <!-- Grade catalogue -->
+
+                <section class="content-card grade-management-section">
+
+                    <h2>Academic grade records</h2>
+
+                    <div class="results-filters">
+
+                        <div class="form-group">
+
+                            <label for="gradeSearch">
+                                Search records
+                            </label>
+
+                            <input type="search"
+                                   id="gradeSearch"
+                                   placeholder="Student, assessment or course">
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="gradeCourseFilter">
+                                Course
+                            </label>
+
+                            <select id="gradeCourseFilter">
+                                <option value="all">
+                                    All courses
+                                </option>
+                            </select>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="gradeTypeFilter">
+                                Assessment type
+                            </label>
+
+                            <select id="gradeTypeFilter">
+
+                                <option value="all">
+                                    All assessments
+                                </option>
+
+                                <option value="assignment">
+                                    Coursework
+                                </option>
+
+                                <option value="examination">
+                                    Examination
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="gradeStatusFilter">
+                                Publication status
+                            </label>
+
+                            <select id="gradeStatusFilter">
+
+                                <option value="all">
+                                    All statuses
+                                </option>
+
+                                <option value="pending">
+                                    Awaiting marking
+                                </option>
+
+                                <option value="reviewed">
+                                    Awaiting approval
+                                </option>
+
+                                <option value="approved">
+                                    Approved
+                                </option>
+
+                                <option value="published">
+                                    Published
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <div class="notification-toolbar">
+
+                        <p id="gradeResultCount"
+                           class="muted"
+                           aria-live="polite"></p>
+
+                        <button type="button"
+                                id="resetGradeFilters"
+                                class="outline-button">
+                            Clear filters
+                        </button>
+
+                    </div>
+
+                    <p id="gradeManagementFeedback"
+                       class="feedback-message"
+                       role="status"
+                       hidden></p>
+
+                    <div id="gradeManagementList"></div>
+
+                    <div id="gradeManagementEmpty"
+                         class="empty-state"
+                         hidden>
+
+                        <h3>No matching grade records</h3>
+
+                        <p>
+                            Try changing your search
+                            or publication filters.
+                        </p>
+
+                    </div>
+
+                </section>
+
+                <!-- Grade review panel -->
+
+                <section class="content-card grade-management-section"
+                         id="gradeReviewPanel"
+                         hidden>
+
+                    <div class="notification-toolbar">
+
+                        <h2>Academic result verification</h2>
+
+                        <button type="button"
+                                id="closeGradeReview"
+                                class="outline-button">
+                            Close
+                        </button>
+
+                    </div>
+
+                    <p id="gradeReviewCourse"
+                       class="muted"></p>
+
+                    <h3 id="gradeReviewTitle"></h3>
+
+                    <div class="marking-student-details">
+
+                        <p id="gradeReviewStudent"></p>
+
+                        <p id="gradeReviewReference"></p>
+
+                        <p id="gradeReviewDate"></p>
+
+                    </div>
+
+                    <div class="result-detail-summary">
+
+                        <div>
+                            <span>Final marks</span>
+                            <strong id="gradeReviewMarks"></strong>
+                        </div>
+
+                        <div>
+                            <span>Percentage</span>
+                            <strong id="gradeReviewPercentage"></strong>
+                        </div>
+
+                        <div>
+                            <span>Status</span>
+                            <strong id="gradeReviewStatus"></strong>
+                        </div>
+
+                    </div>
+
+                    <div class="result-feedback-panel">
+
+                        <h3>Academic feedback</h3>
+
+                        <p id="gradeReviewFeedback"></p>
+
+                    </div>
+
+                    <div id="gradeExaminationBreakdown"
+                         hidden>
+
+                        <h3>Examination marking summary</h3>
+
+                        <p id="gradeObjectiveMarks"></p>
+
+                        <p id="gradeManualMarks"></p>
+
+                    </div>
+
+                    <!-- Publication history -->
+
+                    <div class="grade-history-panel">
+
+                        <h3>Assessment record history</h3>
+
+                        <div class="grade-history-row">
+                            <strong>Reviewed</strong>
+                            <span id="gradeReviewedDate"></span>
+                        </div>
+
+                        <div class="grade-history-row">
+                            <strong>Approved</strong>
+                            <span id="gradeApprovedDate"></span>
+                        </div>
+
+                        <div class="grade-history-row">
+                            <strong>Published</strong>
+                            <span id="gradePublishedDate"></span>
+                        </div>
+
+                    </div>
+
+                    <!-- Approval form -->
+
+                    <form id="gradeApprovalForm"
+                          hidden>
+
+                        <div class="marking-confirmation">
+
+                            <label>
+
+                                <input type="checkbox"
+                                       id="confirmGradeApproval"
+                                       required>
+
+                                I confirm that the awarded
+                                marks and academic feedback
+                                have been verified and are
+                                suitable for publication.
+
+                            </label>
+
+                        </div>
+
+                        <button type="submit"
+                                class="primary-button compact-button">
+                            Approve academic result
+                        </button>
+
+                    </form>
+
+                    <!-- Publication form -->
+
+                    <form id="gradePublicationForm"
+                          hidden>
+
+                        <div class="grade-publication-notice">
+
+                            <h3>Ready for publication</h3>
+
+                            <p>
+                                Publishing this result will
+                                make the awarded marks and
+                                academic feedback visible
+                                to the student.
+                            </p>
+
+                        </div>
+
+                        <div class="marking-confirmation">
+
+                            <label>
+
+                                <input type="checkbox"
+                                       id="confirmGradePublication"
+                                       required>
+
+                                I authorise the release of
+                                this approved academic result
+                                to the student's account.
+
+                            </label>
+
+                        </div>
+
+                        <div class="form-actions">
+
+                            <button type="submit"
+                                    class="primary-button compact-button">
+                                Publish academic result
+                            </button>
+
+                            <button type="button"
+                                    id="returnGradeForReview"
+                                    class="outline-button">
+                                Return for review
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                    <div id="publishedGradeProtection"
+                         class="grade-publication-notice published"
+                         hidden>
+
+                        <h3>Published academic record</h3>
+
+                        <p>
+                            This result has been released
+                            to the student and is protected
+                            against ordinary modification
+                            and duplicate publication.
+                        </p>
+
+                    </div>
+
+                    <p id="gradeReviewActionFeedback"
+                       class="feedback-message"
+                       role="status"
+                       hidden></p>
+
+                </section>
+
+                <section class="information-panel">
+
+                    <h3>Academic publication policy</h3>
+
+                    <p>
+                        Only reviewed and approved
+                        academic results may be published.
+                    </p>
+
+                    <p>
+                        Publication makes the result
+                        available through gradeMyStudent
+                        and generates a student notification.
+                    </p>
+
+                    <a href="marking.html"
+                       class="text-link">
+                        Return to marking and assessment
+                    </a>
+
+                </section>
+
+                <section class="privacy-notice">
+
+                    <h3>Academic record integrity</h3>
+
+                    <p>
+                        Published records are protected
+                        from ordinary lecturer modification.
+                        Formal grade corrections require
+                        a separate authorised process.
+                    </p>
+
+                </section>
+
+                <footer class="portal-footer">
+
+                    NordWest Business School · 2026–2027
+
+                    <br>
+
+                    Academic prototype · Fictional records
+
+                </footer>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,492 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>IT Administration | NordWest LMS</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/app.js" defer></script>
+</head>
+
+<body class="portal-page" data-role="it">
+
+    <div class="portal-layout">
+
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+                <div class="brand-name">
+                    NordWest
+                    <span class="brand-symbol">◆</span>
+                </div>
+
+                <div class="brand-subtitle">
+                    Business School
+                </div>
+            </div>
+
+            <p class="nav-heading">
+                Administration portal
+            </p>
+
+            <nav class="sidebar-nav"
+                 aria-label="IT administration navigation">
+
+                <p class="nav-heading">
+                    IT Administration
+                </p>
+
+                <a href="#itOverview" class="active">
+                    System overview
+                </a>
+
+                <a href="#itUserDirectory">
+                    User accounts
+                </a>
+
+                <a href="#itAccessControl">
+                    Access control
+                </a>
+
+                <a href="#itDiagnostics">
+                    System diagnostics
+                </a>
+
+                <a href="#itIntegrations">
+                    System integrations
+                </a>
+
+                <a href="#itDataProtection">
+                    Data protection
+                </a>
+
+                <a href="#itReporting">
+                    Technical reporting
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                NordWest LMS<br>
+                Academic prototype
+            </div>
+
+        </aside>
+
+        <main class="portal-main">
+
+            <header class="portal-header">
+
+                <div class="header-title">
+                    IT Administration
+                </div>
+
+                <div class="header-account">
+
+                    <div class="user-avatar"
+                         aria-hidden="true">
+                        DW
+                    </div>
+
+                    <div class="account-details">
+                        <strong data-user-name></strong>
+                        <span>IT Manager</span>
+                    </div>
+
+                    <button type="button"
+                            class="outline-button"
+                            data-logout>
+                        Sign out
+                    </button>
+
+                </div>
+
+            </header>
+
+            <div class="portal-content">
+
+                <nav class="breadcrumb"
+                     aria-label="Breadcrumb">
+
+                    <span>Administration</span>
+                    <span>/</span>
+
+                    <span aria-current="page">
+                        IT Administration
+                    </span>
+
+                </nav>
+
+                <div class="page-heading" id="itOverview">
+
+                    <h1>IT Administration</h1>
+
+                    <p>
+                        Monitor system configuration,
+                        user access and technical readiness
+                        across NordWest Business School.
+                    </p>
+
+                </div>
+
+                <section class="welcome-banner">
+
+                    <p class="eyebrow">
+                        Information technology administration
+                    </p>
+
+                    <h1>Welcome, Daniel</h1>
+
+                    <p>
+                        Support reliable digital learning
+                        through system monitoring, access
+                        control and data integrity verification.
+                    </p>
+
+                    <p class="welcome-date">
+                        Academic year 2026–2027 · Semester 1
+                    </p>
+
+                </section>
+
+                <section class="stats-grid">
+
+                    <article class="stat-card">
+                        <span>Configured user accounts</span>
+                        <strong id="itUserCount">0</strong>
+                    </article>
+
+                    <article class="stat-card">
+                        <span>Configured user roles</span>
+                        <strong id="itRoleCount">0</strong>
+                    </article>
+
+                    <article class="stat-card">
+                        <span>Core LMS service areas</span>
+                        <strong>4</strong>
+                    </article>
+
+                    <article class="stat-card">
+                        <span>Diagnostic warnings</span>
+                        <strong id="itWarningCount">—</strong>
+                    </article>
+
+                </section>
+
+                <section class="content-card admin-section"
+                         id="itUserDirectory">
+
+                    <h2>User account directory</h2>
+
+                    <p class="muted">
+                        Review configured user identities
+                        and assigned system roles.
+                    </p>
+
+                    <div class="results-filters">
+
+                        <div class="form-group">
+
+                            <label for="itUserSearch">
+                                Search user accounts
+                            </label>
+
+                            <input type="search"
+                                   id="itUserSearch"
+                                   placeholder="Name, ID or email">
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="itRoleFilter">
+                                Filter by role
+                            </label>
+
+                            <select id="itRoleFilter">
+
+                                <option value="all">
+                                    All roles
+                                </option>
+
+                                <option value="student">
+                                    Student
+                                </option>
+
+                                <option value="lecturer">
+                                    Lecturer
+                                </option>
+
+                                <option value="academic">
+                                    Academic administrator
+                                </option>
+
+                                <option value="exam">
+                                    Examination Office
+                                </option>
+
+                                <option value="it">
+                                    IT administrator
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <div id="itUserList"></div>
+
+                    <div id="itUserEmpty"
+                         class="empty-state"
+                         hidden>
+
+                        <h3>No matching user accounts</h3>
+                        <p>Change your search or role filter.</p>
+
+                    </div>
+
+                </section>
+
+                <section class="content-card admin-section"
+                         id="itAccessControl">
+
+                    <h2>Role-based access control</h2>
+
+                    <p class="muted">
+                        Overview of the intended permissions
+                        assigned to each LMS user role.
+                    </p>
+
+                    <div class="it-table-wrapper">
+
+                        <table class="it-permission-table">
+
+                            <caption>
+                                Prototype role permission matrix
+                            </caption>
+
+                            <thead>
+
+                                <tr>
+                                    <th scope="col">Function</th>
+                                    <th scope="col">Student</th>
+                                    <th scope="col">Lecturer</th>
+                                    <th scope="col">Academic</th>
+                                    <th scope="col">Exam Office</th>
+                                    <th scope="col">IT</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="itPermissionRows"></tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="office-monitoring-notice">
+
+                        Permissions are demonstrated through
+                        browser-based role checks. Production
+                        deployment requires server-side
+                        authentication and authorisation.
+
+                    </div>
+
+                </section>
+
+                <section class="content-card admin-section"
+                         id="itDiagnostics">
+
+                    <h2>System diagnostics</h2>
+
+                    <p class="muted">
+                        Run local checks to identify
+                        configuration problems and
+                        inconsistent academic records.
+                    </p>
+
+                    <div class="it-diagnostic-summary">
+
+                        <article>
+                            <span>Checks performed</span>
+                            <strong id="itCheckCount">0</strong>
+                        </article>
+
+                        <article>
+                            <span>Passed</span>
+                            <strong id="itPassedCount">0</strong>
+                        </article>
+
+                        <article>
+                            <span>Warnings</span>
+                            <strong id="itFailedCount">0</strong>
+                        </article>
+
+                    </div>
+
+                    <div class="form-actions">
+
+                        <button type="button"
+                                id="runITDiagnostics"
+                                class="primary-button compact-button">
+                            Run system diagnostics
+                        </button>
+
+                    </div>
+
+                    <p id="itDiagnosticTimestamp"
+                       class="muted"
+                       aria-live="polite">
+                        Diagnostics have not been performed.
+                    </p>
+
+                    <div id="itDiagnosticList"></div>
+
+                </section>
+
+                <section class="content-card admin-section"
+                         id="itIntegrations">
+
+                    <h2>System integrations</h2>
+
+                    <p class="muted">
+                        Review implemented integration
+                        mechanisms and planned external
+                        system connections.
+                    </p>
+
+                    <div id="itIntegrationList"
+                         class="it-integration-grid">
+                    </div>
+
+                </section>
+
+                <section class="content-card admin-section"
+                         id="itDataProtection">
+
+                    <h2>Data protection and system security</h2>
+
+                    <p>
+                        Review prototype safeguards and
+                        production deployment requirements.
+                    </p>
+
+                    <div class="it-security-grid">
+
+                        <article>
+
+                            <h3>Prototype safeguards</h3>
+
+                            <ul>
+                                <li>Role-specific interfaces</li>
+                                <li>Enrolment-based course access</li>
+                                <li>Academic record protection</li>
+                                <li>Grade publication restrictions</li>
+                                <li>Input validation</li>
+                                <li>Fictional demonstration data</li>
+                            </ul>
+
+                        </article>
+
+                        <article>
+
+                            <h3>Production requirements</h3>
+
+                            <ul>
+                                <li>Secure identity management</li>
+                                <li>Server-side access enforcement</li>
+                                <li>Encrypted data transmission and storage</li>
+                                <li>Database backup and recovery</li>
+                                <li>Centralised audit logging</li>
+                                <li>GDPR compliance assessment</li>
+                            </ul>
+
+                        </article>
+
+                    </div>
+
+                    <div class="admin-protection-notice">
+
+                        This academic prototype uses browser
+                        storage and fictional accounts.
+                        It is not approved for processing
+                        real student information.
+
+                    </div>
+
+                </section>
+
+                <section class="content-card admin-section"
+                         id="itReporting">
+
+                    <h2>Technical reporting</h2>
+
+                    <p>
+                        Download a technical diagnostic
+                        summary containing local system
+                        checks and integration readiness.
+                    </p>
+
+                    <div class="form-actions">
+
+                        <button type="button"
+                                id="exportITReport"
+                                class="service-button">
+                            Download diagnostic report
+                        </button>
+
+                    </div>
+
+                    <p id="itReportFeedback"
+                       class="feedback-message"
+                       role="status"
+                       hidden>
+                    </p>
+
+                </section>
+
+                <section class="information-panel">
+
+                    <h3>IT administration responsibilities</h3>
+
+                    <p>
+                        IT administration supports technical
+                        configuration, system integrity
+                        and digital service readiness.
+                    </p>
+
+                    <p>
+                        Academic marking, enrolment changes
+                        and examination administration remain
+                        the responsibilities of authorised
+                        academic personnel.
+                    </p>
+
+                </section>
+
+                <footer class="portal-footer">
+
+                    NordWest Business School · 2026–2027
+
+                    <br>
+
+                    Academic prototype · Fictional records
+
+                </footer>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

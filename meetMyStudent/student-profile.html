@@ -1,0 +1,501 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Student Profile | NordWest LMS</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <script src="../js/app.js" defer></script>
+</head>
+
+<body class="portal-page" data-role="student">
+
+    <div class="portal-layout">
+
+        <!-- Sidebar navigation -->
+
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+
+                <div class="brand-name">
+                    NordWest
+                    <span class="brand-symbol">◆</span>
+                </div>
+
+                <div class="brand-subtitle">
+                    Business School
+                </div>
+
+            </div>
+
+            <p class="nav-heading">Student portal</p>
+
+            <nav class="sidebar-nav"
+                 aria-label="Student navigation">
+
+                <a href="../Role-based dashboards/student-dashboard.html">
+                    Dashboard
+                </a>
+
+                <p class="nav-heading">meetMyStudent</p>
+
+                <a href="student-profile.html"
+                   class="active"
+                   aria-current="page">
+                    My profile
+                </a>
+
+                <a href="notifications.html">
+                    Notifications
+                </a>
+
+                <a href="support.html">
+                    Student support
+                </a>
+
+                <p class="nav-heading">teachMyStudent</p>
+
+                <a href="../teachMyStudent/courses.html">
+                    My courses
+                </a>
+
+                <a href="../teachMyStudent/materials.html">
+                    Learning materials
+                </a>
+
+                <a href="../teachMyStudent/assignments.html">
+                    Assignments
+                </a>
+
+                <a href="../teachMyStudent/online-classes.html">
+                    Online classes
+                </a>
+
+                <p class="nav-heading">testMyStudent</p>
+
+                <a href="../testMyStudent/exam-registration.html">
+                    Exam registration
+                </a>
+
+                <a href="../testMyStudent/examination.html">
+                    Examination portal
+                </a>
+
+                <p class="nav-heading">gradeMyStudent</p>
+
+                <a href="../gradeMyStudent/results.html">
+                    My results
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                NordWest LMS<br>
+                Academic prototype
+            </div>
+
+        </aside>
+
+
+        <!-- Main profile page -->
+
+        <main class="portal-main">
+
+            <header class="portal-header">
+
+                <div class="header-title">
+                    My Student Profile
+                </div>
+
+                <div class="header-account">
+
+                    <div class="user-avatar"
+                         aria-hidden="true">
+                        SB
+                    </div>
+
+                    <div class="account-details">
+
+                        <strong data-user-name>
+                            Sophie Becker
+                        </strong>
+
+                        <span>Student</span>
+
+                    </div>
+
+                    <button type="button"
+                            class="outline-button"
+                            data-logout>
+                        Sign out
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <div class="portal-content">
+
+                <!-- Breadcrumb navigation -->
+
+                <nav class="breadcrumb"
+                     aria-label="Breadcrumb">
+
+                    <a href="../Role-based dashboards/student-dashboard.html">
+                        Dashboard
+                    </a>
+
+                    <span>/</span>
+
+                    <span>meetMyStudent</span>
+
+                    <span>/</span>
+
+                    <span aria-current="page">
+                        My profile
+                    </span>
+
+                </nav>
+
+
+                <div class="page-heading">
+
+                    <h1>My profile</h1>
+
+                    <p>
+                        View your academic information
+                        and manage your contact details.
+                    </p>
+
+                </div>
+
+
+                <!-- Student identity -->
+
+                <section class="profile-banner">
+
+                    <div class="profile-avatar"
+                         aria-hidden="true">
+                        SB
+                    </div>
+
+                    <div class="profile-identity">
+
+                        <p class="eyebrow">
+                            Student profile
+                        </p>
+
+                        <h2 data-user-name>
+                            Sophie Becker
+                        </h2>
+
+                        <p id="profileStudentNumber">
+                            NBS-2026-001
+                        </p>
+
+                        <span class="status-label active-status">
+                            Active student
+                        </span>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Official student information -->
+
+                <h2 class="section-heading">
+                    Personal and academic information
+                </h2>
+
+                <section class="profile-grid">
+
+                    <article class="content-card">
+
+                        <h2>Personal information</h2>
+
+                        <dl class="details-list">
+
+                            <div class="detail-row">
+
+                                <dt>Full name</dt>
+
+                                <dd data-user-name>
+                                    Sophie Becker
+                                </dd>
+
+                            </div>
+
+                            <div class="detail-row">
+
+                                <dt>Student number</dt>
+
+                                <dd id="profileStudentId">
+                                    NBS-2026-001
+                                </dd>
+
+                            </div>
+
+                            <div class="detail-row">
+
+                                <dt>University email</dt>
+
+                                <dd id="profileUniversityEmail">
+                                    sophie.becker@nordwest.example
+                                </dd>
+
+                            </div>
+
+                            <div class="detail-row">
+
+                                <dt>Account role</dt>
+
+                                <dd>Student</dd>
+
+                            </div>
+
+                            <div class="detail-row">
+
+                                <dt>Account status</dt>
+
+                                <dd>
+                                    <span class="status-label active-status">
+                                        Active
+                                    </span>
+                                </dd>
+
+                            </div>
+
+                        </dl>
+
+                    </article>
+
+
+                    <article class="content-card">
+
+                        <h2>Academic information</h2>
+
+                        <dl class="details-list">
+
+                            <div class="detail-row">
+
+                                <dt>Programme</dt>
+
+                                <dd>
+                                    BSc Business Management
+                                </dd>
+
+                            </div>
+
+                            <div class="detail-row">
+
+                                <dt>Current semester</dt>
+
+                                <dd>Semester 1</dd>
+
+                            </div>
+
+                            <div class="detail-row">
+
+                                <dt>Academic year</dt>
+
+                                <dd>2026–2027</dd>
+
+                            </div>
+
+                            <div class="detail-row">
+
+                                <dt>Study mode</dt>
+
+                                <dd>Full-time</dd>
+
+                            </div>
+
+                            <div class="detail-row">
+
+                                <dt>Enrolment status</dt>
+
+                                <dd>
+                                    <span class="status-label active-status">
+                                        Enrolled
+                                    </span>
+                                </dd>
+
+                            </div>
+
+                        </dl>
+
+                    </article>
+
+                </section>
+
+
+                <!-- Editable contact information -->
+
+                <h2 class="section-heading">
+                    Contact information
+                </h2>
+
+                <section class="content-card">
+
+                    <h2>Update contact details</h2>
+
+                    <p class="muted">
+                        Keep your contact information
+                        up to date so that the university
+                        can communicate with you.
+                    </p>
+
+                    <form id="studentProfileForm">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+
+                                <label for="personalEmail">
+                                    Personal email address
+                                </label>
+
+                                <input type="email"
+                                       id="personalEmail"
+                                       maxlength="120"
+                                       required>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="phoneNumber">
+                                    Telephone number
+                                </label>
+
+                                <input type="tel"
+                                       id="phoneNumber"
+                                       maxlength="25"
+                                       required>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="studentCity">
+                                    City
+                                </label>
+
+                                <input type="text"
+                                       id="studentCity"
+                                       maxlength="80"
+                                       required>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="studentCountry">
+                                    Country
+                                </label>
+
+                                <input type="text"
+                                       id="studentCountry"
+                                       maxlength="80"
+                                       required>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-actions">
+
+                            <button type="submit"
+                                    class="primary-button compact-button">
+                                Save changes
+                            </button>
+
+                            <button type="button"
+                                    id="cancelProfileChanges"
+                                    class="outline-button">
+                                Cancel changes
+                            </button>
+
+                        </div>
+
+                        <p id="profileMessage"
+                           class="feedback-message"
+                           role="status"
+                           aria-live="polite"
+                           hidden>
+                        </p>
+
+                    </form>
+
+                </section>
+
+
+                <!-- Official record guidance -->
+
+                <section class="information-panel">
+
+                    <h3>Changes to official academic records</h3>
+
+                    <p>
+                        Your student number, university email,
+                        programme and enrolment status are
+                        maintained by authorised university staff.
+                        If any of this information is incorrect,
+                        please contact student support.
+                    </p>
+
+                    <a class="text-link"
+                       href="support.html">
+                        Contact student support →
+                    </a>
+
+                </section>
+
+
+                <!-- Prototype privacy notice -->
+
+                <section class="privacy-notice">
+
+                    <h3>Personal information and privacy</h3>
+
+                    <p>
+                        This academic prototype uses fictional
+                        student records. Contact information
+                        entered on this page is stored locally
+                        in your browser for demonstration purposes.
+                        Please do not enter real personal information.
+                    </p>
+
+                </section>
+
+
+                <footer class="portal-footer">
+
+                    NordWest Business School · 2026–2027
+
+                    <br>
+
+                    Academic prototype · Fictional records
+
+                </footer>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

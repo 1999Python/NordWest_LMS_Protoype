@@ -1,0 +1,529 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Assignments | NordWest LMS</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <script src="../js/app.js" defer></script>
+
+</head>
+
+<body class="portal-page" data-role="student">
+
+    <div class="portal-layout">
+
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+
+                <div class="brand-name">
+                    NordWest
+                    <span class="brand-symbol">◆</span>
+                </div>
+
+                <div class="brand-subtitle">
+                    Business School
+                </div>
+
+            </div>
+
+            <p class="nav-heading">Student portal</p>
+
+            <nav class="sidebar-nav"
+                 aria-label="Student navigation">
+
+                <a href="../Role-based dashboards/student-dashboard.html">
+                    Dashboard
+                </a>
+
+                <p class="nav-heading">meetMyStudent</p>
+
+                <a href="../meetMyStudent/student-profile.html">
+                    My profile
+                </a>
+
+                <a href="../meetMyStudent/notifications.html">
+                    Notifications
+                </a>
+
+                <a href="../meetMyStudent/support.html">
+                    Student support
+                </a>
+
+                <p class="nav-heading">teachMyStudent</p>
+
+                <a href="courses.html">
+                    My courses
+                </a>
+
+                <a href="materials.html">
+                    Learning materials
+                </a>
+
+                <a href="assignments.html"
+                   class="active"
+                   aria-current="page">
+                    Assignments
+                </a>
+
+                <a href="online-classes.html">
+                    Online classes
+                </a>
+
+                <p class="nav-heading">testMyStudent</p>
+
+                <a href="../testMyStudent/exam-registration.html">
+                    Exam registration
+                </a>
+
+                <a href="../testMyStudent/examination.html">
+                    Examination portal
+                </a>
+
+                <p class="nav-heading">gradeMyStudent</p>
+
+                <a href="../gradeMyStudent/results.html">
+                    My results
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                NordWest LMS<br>
+                Academic prototype
+            </div>
+
+        </aside>
+
+
+        <main class="portal-main">
+
+            <header class="portal-header">
+
+                <div class="header-title">
+                    Assignments
+                </div>
+
+                <div class="header-account">
+
+                    <div class="user-avatar"
+                         aria-hidden="true">
+                        SB
+                    </div>
+
+                    <div class="account-details">
+
+                        <strong data-user-name>
+                            Sophie Becker
+                        </strong>
+
+                        <span>Student</span>
+
+                    </div>
+
+                    <button type="button"
+                            class="outline-button"
+                            data-logout>
+                        Sign out
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <div class="portal-content">
+
+                <nav class="breadcrumb"
+                     aria-label="Breadcrumb">
+
+                    <a href="../Role-based dashboards/student-dashboard.html">
+                        Dashboard
+                    </a>
+
+                    <span>/</span>
+                    <span>teachMyStudent</span>
+                    <span>/</span>
+
+                    <span aria-current="page">
+                        Assignments
+                    </span>
+
+                </nav>
+
+
+                <div class="page-heading">
+
+                    <h1>My assignments</h1>
+
+                    <p>
+                        View academic tasks, manage deadlines
+                        and submit your coursework.
+                    </p>
+
+                </div>
+
+
+                <section class="welcome-banner">
+
+                    <p class="eyebrow">
+                        teachMyStudent
+                    </p>
+
+                    <h1>Stay on track with your studies</h1>
+
+                    <p>
+                        Complete your academic assignments
+                        and monitor your submission progress
+                        throughout the semester.
+                    </p>
+
+                    <p class="welcome-date">
+                        Academic year 2026–2027 · Semester 1
+                    </p>
+
+                </section>
+
+
+                <!-- Assignment statistics -->
+
+                <section class="stats-grid">
+
+                    <article class="stat-card">
+
+                        <span>Total assignments</span>
+
+                        <strong id="totalAssignments">0</strong>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <span>Outstanding</span>
+
+                        <strong id="pendingAssignments">0</strong>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <span>Submitted</span>
+
+                        <strong id="submittedAssignments">0</strong>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <span>Overdue</span>
+
+                        <strong id="overdueAssignments">0</strong>
+
+                    </article>
+
+                </section>
+
+
+                <!-- Assignment catalogue -->
+
+                <section class="content-card">
+
+                    <h2>Assignment overview</h2>
+
+                    <p class="muted">
+                        Search and filter your academic assignments.
+                    </p>
+
+                    <div class="material-filters">
+
+                        <div class="form-group">
+
+                            <label for="assignmentSearch">
+                                Search assignments
+                            </label>
+
+                            <input type="search"
+                                   id="assignmentSearch"
+                                   placeholder="Assignment title or course">
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="assignmentCourseFilter">
+                                Course
+                            </label>
+
+                            <select id="assignmentCourseFilter">
+                            </select>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="assignmentStatusFilter">
+                                Submission status
+                            </label>
+
+                            <select id="assignmentStatusFilter">
+
+                                <option value="all">
+                                    All assignments
+                                </option>
+
+                                <option value="pending">
+                                    Outstanding
+                                </option>
+
+                                <option value="submitted">
+                                    Submitted
+                                </option>
+
+                                <option value="overdue">
+                                    Overdue
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <p id="assignmentResultCount"
+                       class="muted"
+                       aria-live="polite">
+                    </p>
+
+                    <p id="assignmentAccessFeedback"
+                       class="feedback-message"
+                       role="status"
+                       hidden>
+                    </p>
+
+                    <div id="assignmentList"></div>
+
+
+                    <div id="assignmentEmptyState"
+                         class="empty-state"
+                         hidden>
+
+                        <div class="empty-state-symbol">?</div>
+
+                        <h3>No matching assignments</h3>
+
+                        <p>
+                            Try changing your search or filters.
+                        </p>
+
+                        <button type="button"
+                                id="resetAssignmentFilters"
+                                class="outline-button">
+                            Clear filters
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Assignment details and submission -->
+
+                <section class="content-card assignment-detail-panel"
+                         id="assignmentDetails"
+                         hidden>
+
+                    <div class="notification-toolbar">
+
+                        <h2>Assignment details</h2>
+
+                        <button type="button"
+                                id="closeAssignmentDetails"
+                                class="outline-button">
+                            Close details
+                        </button>
+
+                    </div>
+
+                    <span id="selectedAssignmentCourse"
+                          class="material-course-label">
+                    </span>
+
+                    <h3 id="selectedAssignmentTitle"></h3>
+
+                    <p id="selectedAssignmentDeadline"
+                       class="muted">
+                    </p>
+
+
+                    <div class="assignment-instructions">
+
+                        <h3>Assignment instructions</h3>
+
+                        <p id="selectedAssignmentInstructions"></p>
+
+                    </div>
+
+
+                    <div class="information-panel">
+
+                        <h3>Submission requirements</h3>
+
+                        <p>
+                            Submit your completed work as a PDF,
+                            Word document or text file.
+                            The maximum file size is 2 MB.
+                        </p>
+
+                        <p>
+                            Review your work before submission.
+                            Only one submission is permitted
+                            in this demonstration.
+                        </p>
+
+                    </div>
+
+
+                    <div id="existingSubmission"
+                         class="submission-receipt"
+                         hidden>
+                    </div>
+
+
+                    <form id="assignmentSubmissionForm">
+
+                        <h3>Submit academic work</h3>
+
+                        <div class="form-group">
+
+                            <label for="assignmentFile">
+                                Select assignment file
+                            </label>
+
+                            <input type="file"
+                                   id="assignmentFile"
+                                   accept=".pdf,.doc,.docx,.txt"
+                                   required>
+
+                            <small class="muted">
+                                Maximum file size: 2 MB.
+                                Use demonstration files only.
+                            </small>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="assignmentComment">
+                                Submission comment (optional)
+                            </label>
+
+                            <textarea id="assignmentComment"
+                                      rows="3"
+                                      maxlength="500"
+                                      placeholder="Add a comment for your lecturer"></textarea>
+
+                        </div>
+
+
+                        <label class="submission-declaration">
+
+                            <input type="checkbox"
+                                   id="academicDeclaration"
+                                   required>
+
+                            <span>
+                                I confirm that this submission
+                                represents my own academic work
+                                and that external sources have
+                                been appropriately acknowledged.
+                            </span>
+
+                        </label>
+
+
+                        <div class="form-actions">
+
+                            <button type="submit"
+                                    id="submitAssignmentButton"
+                                    class="primary-button compact-button">
+                                Submit assignment
+                            </button>
+
+                        </div>
+
+                    </form>
+
+
+                    <p id="assignmentSubmissionFeedback"
+                       class="feedback-message"
+                       role="status"
+                       aria-live="polite"
+                       hidden>
+                    </p>
+
+                </section>
+
+
+                <section class="information-panel">
+
+                    <h3>Coursework completion</h3>
+
+                    <p>
+                        Submitting an assignment does not automatically
+                        confirm successful coursework completion.
+                        Submitted work may require lecturer review
+                        before the relevant requirement is completed.
+                    </p>
+
+                    <a href="courses.html"
+                       class="text-link">
+                        View coursework progress →
+                    </a>
+
+                </section>
+
+
+                <section class="privacy-notice">
+
+                    <h3>Prototype information</h3>
+
+                    <p>
+                        Assignment records and submitted files are
+                        stored locally in your browser.
+                        No academic work is transmitted to
+                        a real university server.
+                    </p>
+
+                </section>
+
+
+                <footer class="portal-footer">
+
+                    NordWest Business School · 2026–2027
+
+                    <br>
+
+                    Academic prototype · Fictional records
+
+                </footer>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

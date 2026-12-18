@@ -1,0 +1,642 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Assignment Management | NordWest LMS</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <script src="../js/app.js" defer></script>
+
+</head>
+
+<body class="portal-page" data-role="lecturer">
+
+    <div class="portal-layout">
+
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+
+                <div class="brand-name">
+                    NordWest
+                    <span class="brand-symbol">◆</span>
+                </div>
+
+                <div class="brand-subtitle">
+                    Business School
+                </div>
+
+            </div>
+
+            <p class="nav-heading">Lecturer portal</p>
+
+            <nav class="sidebar-nav"
+                 aria-label="Lecturer navigation">
+
+                <a href="../Role-based dashboards/lecturer-dashboard.html">
+                    Dashboard
+                </a>
+
+                <p class="nav-heading">meetMyStudent</p>
+
+                <a href="../meetMyStudent/notifications.html">
+                    Notifications
+                </a>
+
+                <a href="../meetMyStudent/support.html">
+                    Academic support
+                </a>
+
+                <p class="nav-heading">teachMyStudent</p>
+
+                <a href="manage-courses.html">
+                    Course management
+                </a>
+
+                <a href="materials.html">
+                    Learning materials
+                </a>
+
+                <a href="manage-assignments.html"
+                   class="active"
+                   aria-current="page">
+                    Manage assignments
+                </a>
+
+                <a href="online-classes.html">
+                    Online classes
+                </a>
+
+                <p class="nav-heading">testMyStudent</p>
+
+                <a href="../testMyStudent/manage-exams.html">
+                    Manage examinations
+                </a>
+
+                <p class="nav-heading">gradeMyStudent</p>
+
+                <a href="../gradeMyStudent/marking.html">
+                    Mark submissions
+                </a>
+
+                <a href="../gradeMyStudent/manage-grades.html">
+                    Manage grades
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                NordWest LMS<br>
+                Academic prototype
+            </div>
+
+        </aside>
+
+
+        <main class="portal-main">
+
+            <header class="portal-header">
+
+                <div class="header-title">
+                    Assignment Management
+                </div>
+
+                <div class="header-account">
+
+                    <div class="user-avatar"
+                         aria-hidden="true">
+                        AM
+                    </div>
+
+                    <div class="account-details">
+
+                        <strong data-user-name></strong>
+
+                        <span>Lecturer</span>
+
+                    </div>
+
+                    <button type="button"
+                            class="outline-button"
+                            data-logout>
+                        Sign out
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <div class="portal-content">
+
+                <nav class="breadcrumb"
+                     aria-label="Breadcrumb">
+
+                    <a href="../Role-based dashboards/lecturer-dashboard.html">
+                        Dashboard
+                    </a>
+
+                    <span>/</span>
+                    <span>teachMyStudent</span>
+                    <span>/</span>
+
+                    <span aria-current="page">
+                        Manage assignments
+                    </span>
+
+                </nav>
+
+
+                <div class="page-heading">
+
+                    <h1>Assignment management</h1>
+
+                    <p>
+                        Create academic assessments, manage
+                        submission deadlines and monitor
+                        student submissions.
+                    </p>
+
+                </div>
+
+
+                <section class="welcome-banner">
+
+                    <p class="eyebrow">
+                        teachMyStudent
+                    </p>
+
+                    <h1>Supporting academic achievement</h1>
+
+                    <p>
+                        Design meaningful learning activities
+                        and monitor student participation
+                        throughout the semester.
+                    </p>
+
+                    <p class="welcome-date">
+                        Academic year 2026–2027 · Semester 1
+                    </p>
+
+                </section>
+
+
+                <!-- Assignment statistics -->
+
+                <section class="stats-grid">
+
+                    <article class="stat-card">
+
+                        <span>Total assignments</span>
+
+                        <strong id="managedAssignmentCount">0</strong>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <span>Open assignments</span>
+
+                        <strong id="openAssignmentCount">0</strong>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <span>Received submissions</span>
+
+                        <strong id="receivedSubmissionCount">0</strong>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <span>Awaiting review</span>
+
+                        <strong id="awaitingReviewCount">0</strong>
+
+                    </article>
+
+                </section>
+
+
+                <!-- Assignment creation form -->
+
+                <section class="content-card"
+                         id="assignmentManagementSection">
+
+                    <h2 id="managedAssignmentFormHeading">
+                        Create an assignment
+                    </h2>
+
+                    <p class="muted">
+                        Configure an academic activity for
+                        one of your assigned courses.
+                    </p>
+
+                    <form id="managedAssignmentForm">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+
+                                <label for="managedAssignmentCourse">
+                                    Course
+                                </label>
+
+                                <select id="managedAssignmentCourse"
+                                        required>
+                                </select>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="managedAssignmentType">
+                                    Assessment type
+                                </label>
+
+                                <select id="managedAssignmentType"
+                                        required>
+
+                                    <option value="Assignment">
+                                        Assignment
+                                    </option>
+
+                                    <option value="Project">
+                                        Project
+                                    </option>
+
+                                    <option value="Case study">
+                                        Case study
+                                    </option>
+
+                                    <option value="Research activity">
+                                        Research activity
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="managedAssignmentTitle">
+                                Assessment title
+                            </label>
+
+                            <input type="text"
+                                   id="managedAssignmentTitle"
+                                   maxlength="100"
+                                   required
+                                   placeholder="Enter assessment title">
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="managedAssignmentDescription">
+                                Short description
+                            </label>
+
+                            <textarea id="managedAssignmentDescription"
+                                      rows="3"
+                                      maxlength="500"
+                                      required
+                                      placeholder="Summarise the assessment">
+                            </textarea>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="managedAssignmentInstructions">
+                                Assessment instructions
+                            </label>
+
+                            <textarea id="managedAssignmentInstructions"
+                                      rows="6"
+                                      maxlength="3000"
+                                      required
+                                      placeholder="Provide instructions and academic expectations">
+                            </textarea>
+
+                        </div>
+
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+
+                                <label for="managedAssignmentDate">
+                                    Submission deadline
+                                </label>
+
+                                <input type="date"
+                                       id="managedAssignmentDate"
+                                       required>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="managedAssignmentTime">
+                                    Deadline time (Germany)
+                                </label>
+
+                                <input type="time"
+                                       id="managedAssignmentTime"
+                                       value="23:59"
+                                       required>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="managedAssignmentMarks">
+                                    Maximum marks
+                                </label>
+
+                                <input type="number"
+                                       id="managedAssignmentMarks"
+                                       min="1"
+                                       max="100"
+                                       value="100"
+                                       required>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label class="submission-declaration">
+
+                                <input type="checkbox"
+                                       id="managedAssignmentCoursework">
+
+                                Include this assessment in
+                                required coursework for
+                                examination eligibility.
+
+                            </label>
+
+                        </div>
+
+
+                        <p class="muted">
+                            Deadlines use the Europe/Berlin
+                            time zone. Required coursework
+                            is completed only after academic
+                            review and approval.
+                        </p>
+
+
+                        <div class="form-actions">
+
+                            <button type="submit"
+                                    id="saveManagedAssignment"
+                                    class="primary-button compact-button">
+                                Create assignment
+                            </button>
+
+                            <button type="reset"
+                                    class="outline-button">
+                                Clear form
+                            </button>
+
+                        </div>
+
+
+                        <p id="managedAssignmentFeedback"
+                           class="feedback-message"
+                           role="status"
+                           aria-live="polite"
+                           hidden>
+                        </p>
+
+                    </form>
+
+                </section>
+
+
+                <!-- Assignment catalogue -->
+
+                <h2 class="section-heading">
+                    Academic assessments
+                </h2>
+
+                <section class="content-card">
+
+                    <h2>Managed assignments</h2>
+
+                    <div class="material-filters">
+
+                        <div class="form-group">
+
+                            <label for="managedAssignmentSearch">
+                                Search assessments
+                            </label>
+
+                            <input type="search"
+                                   id="managedAssignmentSearch"
+                                   placeholder="Assessment title or course">
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="managedAssignmentCourseFilter">
+                                Course
+                            </label>
+
+                            <select id="managedAssignmentCourseFilter">
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="managedAssignmentStatusFilter">
+                                Status
+                            </label>
+
+                            <select id="managedAssignmentStatusFilter">
+
+                                <option value="all">
+                                    All assignments
+                                </option>
+
+                                <option value="open">
+                                    Open
+                                </option>
+
+                                <option value="closed">
+                                    Deadline passed
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <p id="managedAssignmentResultCount"
+                       class="muted"
+                       aria-live="polite">
+                    </p>
+
+
+                    <p id="managedAssignmentActionFeedback"
+                       class="feedback-message"
+                       role="status"
+                       hidden>
+                    </p>
+
+
+                    <div id="managedAssignmentList"></div>
+
+
+                    <div id="managedAssignmentEmptyState"
+                         class="empty-state"
+                         hidden>
+
+                        <div class="empty-state-symbol">?</div>
+
+                        <h3>No matching assignments</h3>
+
+                        <p>
+                            Try changing your search or filters.
+                        </p>
+
+                        <button type="button"
+                                id="resetManagedAssignmentFilters"
+                                class="outline-button">
+                            Clear filters
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Student submissions -->
+
+                <section class="content-card"
+                         id="assignmentSubmissionsPanel"
+                         hidden>
+
+                    <div class="notification-toolbar">
+
+                        <h2>Student submissions</h2>
+
+                        <button type="button"
+                                id="closeAssignmentSubmissions"
+                                class="outline-button">
+                            Close
+                        </button>
+
+                    </div>
+
+
+                    <span class="material-course-label"
+                          id="submissionPanelCourse">
+                    </span>
+
+                    <h3 id="submissionPanelTitle"></h3>
+
+                    <p id="submissionPanelSummary"
+                       class="muted">
+                    </p>
+
+                    <div id="lecturerSubmissionList"></div>
+
+
+                    <div id="lecturerSubmissionEmptyState"
+                         class="empty-state"
+                         hidden>
+
+                        <h3>No submissions received</h3>
+
+                        <p>
+                            Student submissions will appear
+                            here once received.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <section class="information-panel">
+
+                    <h3>Academic assessment guidance</h3>
+
+                    <p>
+                        Assessment instructions and deadlines
+                        should be communicated clearly to students.
+                    </p>
+
+                    <p>
+                        Assignments containing student submissions
+                        are protected against deletion and
+                        modification to preserve academic records.
+                    </p>
+
+                </section>
+
+
+                <section class="privacy-notice">
+
+                    <h3>Prototype information</h3>
+
+                    <p>
+                        Assignment records and submitted files
+                        are stored locally in the browser.
+                        Assessment marking and grade publication
+                        are managed separately through
+                        gradeMyStudent.
+                    </p>
+
+                </section>
+
+
+                <footer class="portal-footer">
+
+                    NordWest Business School · 2026–2027
+
+                    <br>
+
+                    Academic prototype · Fictional records
+
+                </footer>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

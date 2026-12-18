@@ -1,0 +1,350 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Notifications | NordWest LMS</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <script src="../js/app.js" defer></script>
+</head>
+
+<body class="portal-page" data-role="student,lecturer">
+
+    <div class="portal-layout">
+
+        <!-- Shared sidebar -->
+
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+
+                <div class="brand-name">
+                    NordWest
+                    <span class="brand-symbol">◆</span>
+                </div>
+
+                <div class="brand-subtitle">
+                    Business School
+                </div>
+
+            </div>
+
+            <p class="nav-heading" id="notificationPortalRole">
+                Academic portal
+            </p>
+
+            <nav class="sidebar-nav"
+                 id="notificationNavigation"
+                 aria-label="Academic navigation">
+
+            </nav>
+
+            <div class="sidebar-footer">
+                NordWest LMS<br>
+                Academic prototype
+            </div>
+
+        </aside>
+
+
+        <!-- Main notification page -->
+
+        <main class="portal-main">
+
+            <header class="portal-header">
+
+                <div class="header-title">
+                    Notifications
+                </div>
+
+                <div class="header-account">
+
+                    <div class="user-avatar"
+                         id="notificationAvatar"
+                         aria-hidden="true">
+                    </div>
+
+                    <div class="account-details">
+
+                        <strong data-user-name></strong>
+
+                        <span id="notificationAccountRole"></span>
+
+                    </div>
+
+                    <button type="button"
+                            class="outline-button"
+                            data-logout>
+                        Sign out
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <div class="portal-content">
+
+                <!-- Breadcrumb -->
+
+                <nav class="breadcrumb"
+                     aria-label="Breadcrumb">
+
+                    <a id="notificationDashboardLink"
+                       href="../index.html">
+                        Dashboard
+                    </a>
+
+                    <span>/</span>
+
+                    <span>meetMyStudent</span>
+
+                    <span>/</span>
+
+                    <span aria-current="page">
+                        Notifications
+                    </span>
+
+                </nav>
+
+
+                <div class="page-heading">
+
+                    <h1>Notifications</h1>
+
+                    <p>
+                        Stay informed about important academic
+                        activities, deadlines and university updates.
+                    </p>
+
+                </div>
+
+
+                <!-- Notification summary -->
+
+                <section class="notification-summary"
+                         aria-label="Notification summary">
+
+                    <article class="notification-stat">
+
+                        <span>Total notifications</span>
+
+                        <strong id="totalNotifications">0</strong>
+
+                    </article>
+
+                    <article class="notification-stat">
+
+                        <span>Unread notifications</span>
+
+                        <strong id="unreadNotifications">0</strong>
+
+                    </article>
+
+                    <article class="notification-stat">
+
+                        <span>Read notifications</span>
+
+                        <strong id="readNotifications">0</strong>
+
+                    </article>
+
+                </section>
+
+
+                <!-- Notification centre -->
+
+                <section class="content-card notification-centre">
+
+                    <div class="notification-toolbar">
+
+                        <div>
+
+                            <h2>Notification centre</h2>
+
+                            <p class="muted">
+                                View and manage your academic updates.
+                            </p>
+
+                        </div>
+
+                        <button type="button"
+                                id="markAllNotificationsRead"
+                                class="outline-button">
+                            Mark all as read
+                        </button>
+
+                    </div>
+
+
+                    <!-- Filters -->
+
+                    <div class="notification-filters">
+
+                        <div class="form-group">
+
+                            <label for="notificationCategory">
+                                Category
+                            </label>
+
+                            <select id="notificationCategory">
+
+                                <option value="all">
+                                    All categories
+                                </option>
+
+                                <option value="general">
+                                    General
+                                </option>
+
+                                <option value="coursework">
+                                    Coursework
+                                </option>
+
+                                <option value="examination">
+                                    Examinations
+                                </option>
+
+                                <option value="results">
+                                    Results
+                                </option>
+
+                                <option value="online">
+                                    Online classes
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="notificationStatus">
+                                Notification status
+                            </label>
+
+                            <select id="notificationStatus">
+
+                                <option value="all">
+                                    All notifications
+                                </option>
+
+                                <option value="unread">
+                                    Unread
+                                </option>
+
+                                <option value="read">
+                                    Read
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <p id="notificationFeedback"
+                       class="feedback-message"
+                       role="status"
+                       aria-live="polite"
+                       hidden>
+                    </p>
+
+
+                    <p id="notificationResultCount"
+                       class="muted"
+                       aria-live="polite">
+                    </p>
+
+
+                    <!-- Notifications generated by JavaScript -->
+
+                    <div id="notificationList"></div>
+
+
+                    <!-- Empty state -->
+
+                    <div id="notificationEmptyState"
+                         class="empty-state"
+                         hidden>
+
+                        <div class="empty-state-symbol">
+                            ✓
+                        </div>
+
+                        <h3>No matching notifications</h3>
+
+                        <p>
+                            There are no notifications matching
+                            your selected filters.
+                        </p>
+
+                        <button type="button"
+                                id="resetNotificationFilters"
+                                class="outline-button">
+                            Clear filters
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Notification guidance -->
+
+                <section class="information-panel">
+
+                    <h3>About your notifications</h3>
+
+                    <p>
+                        Academic reminders and university updates
+                        appear here according to your account role.
+                        Marking a notification as read does not
+                        complete an assignment, register you for
+                        an examination or change your academic records.
+                    </p>
+
+                </section>
+
+
+                <section class="privacy-notice">
+
+                    <h3>Prototype information</h3>
+
+                    <p>
+                        Notifications on this page are fictional
+                        demonstration records. Read and unread
+                        preferences are stored locally in your browser.
+                        No external emails are sent by this prototype.
+                    </p>
+
+                </section>
+
+
+                <footer class="portal-footer">
+
+                    NordWest Business School · 2026–2027
+
+                    <br>
+
+                    Academic prototype · Fictional records
+
+                </footer>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

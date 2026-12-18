@@ -1,0 +1,500 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Learning Materials | NordWest LMS</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <script src="../js/app.js" defer></script>
+
+</head>
+
+<body class="portal-page" data-role="student,lecturer">
+
+    <div class="portal-layout">
+
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+
+                <div class="brand-name">
+                    NordWest
+                    <span class="brand-symbol">◆</span>
+                </div>
+
+                <div class="brand-subtitle">
+                    Business School
+                </div>
+
+            </div>
+
+            <p class="nav-heading"
+               id="notificationPortalRole">
+                Academic portal
+            </p>
+
+            <nav class="sidebar-nav"
+                 id="notificationNavigation"
+                 aria-label="Academic navigation">
+            </nav>
+
+            <div class="sidebar-footer">
+                NordWest LMS<br>
+                Academic prototype
+            </div>
+
+        </aside>
+
+
+        <main class="portal-main">
+
+            <header class="portal-header">
+
+                <div class="header-title">
+                    Learning Materials
+                </div>
+
+                <div class="header-account">
+
+                    <div class="user-avatar"
+                         id="notificationAvatar"
+                         aria-hidden="true">
+                    </div>
+
+                    <div class="account-details">
+
+                        <strong data-user-name></strong>
+
+                        <span id="notificationAccountRole"></span>
+
+                    </div>
+
+                    <button type="button"
+                            class="outline-button"
+                            data-logout>
+                        Sign out
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <div class="portal-content">
+
+                <nav class="breadcrumb"
+                     aria-label="Breadcrumb">
+
+                    <a id="notificationDashboardLink"
+                       href="../index.html">
+                        Dashboard
+                    </a>
+
+                    <span>/</span>
+                    <span>teachMyStudent</span>
+                    <span>/</span>
+
+                    <span aria-current="page">
+                        Learning materials
+                    </span>
+
+                </nav>
+
+
+                <div class="page-heading">
+
+                    <h1>Learning materials</h1>
+
+                    <p id="materialsPageDescription">
+                        Access academic resources and course content.
+                    </p>
+
+                </div>
+
+
+                <section class="welcome-banner">
+
+                    <p class="eyebrow">
+                        teachMyStudent
+                    </p>
+
+                    <h1>Knowledge at your fingertips</h1>
+
+                    <p>
+                        Explore course resources, lecture notes,
+                        presentations and additional learning materials.
+                    </p>
+
+                    <p class="welcome-date">
+                        Academic year 2026–2027 · Semester 1
+                    </p>
+
+                </section>
+
+
+                <!-- Material statistics -->
+
+                <section class="notification-summary course-summary">
+
+                    <article class="notification-stat">
+
+                        <span>Available materials</span>
+
+                        <strong id="totalMaterials">0</strong>
+
+                    </article>
+
+                    <article class="notification-stat">
+
+                        <span>Accessible courses</span>
+
+                        <strong id="materialCourseCount">0</strong>
+
+                    </article>
+
+                    <article class="notification-stat">
+
+                        <span>Resource types</span>
+
+                        <strong id="materialTypeCount">0</strong>
+
+                    </article>
+
+                </section>
+
+
+                <!-- Lecturer upload form -->
+
+                <section class="content-card"
+                         id="materialUploadSection"
+                         hidden>
+
+                    <h2>Upload learning material</h2>
+
+                    <p class="muted">
+                        Add a new learning resource to an assigned course.
+                    </p>
+
+                    <form id="materialUploadForm">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+
+                                <label for="uploadCourse">
+                                    Course
+                                </label>
+
+                                <select id="uploadCourse"
+                                        required>
+                                </select>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="uploadMaterialType">
+                                    Material type
+                                </label>
+
+                                <select id="uploadMaterialType"
+                                        required>
+
+                                    <option value="">
+                                        Select material type
+                                    </option>
+
+                                    <option value="PDF">PDF</option>
+
+                                    <option value="Word">
+                                        Word document
+                                    </option>
+
+                                    <option value="PowerPoint">
+                                        PowerPoint
+                                    </option>
+
+                                    <option value="Video">
+                                        Video
+                                    </option>
+
+                                    <option value="Text">
+                                        Text resource
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="uploadMaterialTitle">
+                                Material title
+                            </label>
+
+                            <input type="text"
+                                   id="uploadMaterialTitle"
+                                   maxlength="100"
+                                   required
+                                   placeholder="Enter resource title">
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="uploadMaterialDescription">
+                                Description
+                            </label>
+
+                            <textarea id="uploadMaterialDescription"
+                                      rows="3"
+                                      maxlength="500"
+                                      required
+                                      placeholder="Describe the learning resource"></textarea>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="uploadMaterialFile">
+                                Select file
+                            </label>
+
+                            <input type="file"
+                                   id="uploadMaterialFile"
+                                   accept=".pdf,.doc,.docx,.ppt,.pptx,.mp4,.webm,.txt"
+                                   required>
+
+                            <small class="muted">
+                                Maximum file size: 2 MB.
+                                Use fictional demonstration files only.
+                            </small>
+
+                        </div>
+
+
+                        <div class="form-actions">
+
+                            <button type="submit"
+                                    id="uploadMaterialButton"
+                                    class="primary-button compact-button">
+                                Upload material
+                            </button>
+
+                            <button type="reset"
+                                    class="outline-button">
+                                Clear form
+                            </button>
+
+                        </div>
+
+
+                        <p id="materialUploadFeedback"
+                           class="feedback-message"
+                           role="status"
+                           aria-live="polite"
+                           hidden>
+                        </p>
+
+                    </form>
+
+                </section>
+
+
+                <!-- Learning resource catalogue -->
+
+                <h2 class="section-heading">
+                    Course resources
+                </h2>
+
+                <section class="content-card">
+
+                    <h2>Available learning materials</h2>
+
+                    <div class="material-filters">
+
+                        <div class="form-group">
+
+                            <label for="materialSearch">
+                                Search materials
+                            </label>
+
+                            <input type="search"
+                                   id="materialSearch"
+                                   placeholder="Search by title or course">
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="materialCourseFilter">
+                                Course
+                            </label>
+
+                            <select id="materialCourseFilter">
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="materialTypeFilter">
+                                Material type
+                            </label>
+
+                            <select id="materialTypeFilter">
+
+                                <option value="all">
+                                    All material types
+                                </option>
+
+                                <option value="PDF">PDF</option>
+
+                                <option value="Word">Word</option>
+
+                                <option value="PowerPoint">
+                                    PowerPoint
+                                </option>
+
+                                <option value="Video">Video</option>
+
+                                <option value="Text">Text</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <p id="materialResultCount"
+                       class="muted"
+                       aria-live="polite">
+                    </p>
+
+                    <p id="materialActionFeedback"
+                       class="feedback-message"
+                       role="status"
+                       hidden>
+                    </p>
+
+
+                    <div id="materialList"></div>
+
+
+                    <div id="materialEmptyState"
+                         class="empty-state"
+                         hidden>
+
+                        <div class="empty-state-symbol">?</div>
+
+                        <h3>No matching learning materials</h3>
+
+                        <p>
+                            Try another search term or filter.
+                        </p>
+
+                        <button type="button"
+                                id="resetMaterialFilters"
+                                class="outline-button">
+                            Clear filters
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Material preview -->
+
+                <section class="content-card material-preview"
+                         id="materialPreview"
+                         hidden>
+
+                    <div class="notification-toolbar">
+
+                        <h2>Learning material preview</h2>
+
+                        <button type="button"
+                                id="closeMaterialPreview"
+                                class="outline-button">
+                            Close preview
+                        </button>
+
+                    </div>
+
+                    <h3 id="previewMaterialTitle"></h3>
+
+                    <p id="previewMaterialMetadata"
+                       class="muted">
+                    </p>
+
+                    <div id="previewMaterialContent"
+                         class="material-preview-content">
+                    </div>
+
+                </section>
+
+
+                <section class="information-panel">
+
+                    <h3>Responsible use of learning resources</h3>
+
+                    <p>
+                        Learning materials are intended for academic use.
+                        Students and lecturers should respect copyright
+                        and intellectual property requirements.
+                    </p>
+
+                </section>
+
+
+                <section class="privacy-notice">
+
+                    <h3>Prototype information</h3>
+
+                    <p>
+                        Preloaded resources contain fictional sample
+                        learning content. Uploaded files are stored
+                        locally in this browser. No files are transferred
+                        to a university server.
+                    </p>
+
+                </section>
+
+
+                <footer class="portal-footer">
+
+                    NordWest Business School · 2026–2027
+
+                    <br>
+
+                    Academic prototype · Fictional records
+
+                </footer>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

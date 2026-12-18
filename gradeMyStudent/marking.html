@@ -1,0 +1,600 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Marking and Assessment | NordWest LMS</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/app.js" defer></script>
+</head>
+
+<body class="portal-page" data-role="lecturer">
+
+    <div class="portal-layout">
+
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+                <div class="brand-name">
+                    NordWest
+                    <span class="brand-symbol">◆</span>
+                </div>
+                <div class="brand-subtitle">
+                    Business School
+                </div>
+            </div>
+
+            <p class="nav-heading">Lecturer portal</p>
+
+            <nav class="sidebar-nav"
+                 aria-label="Lecturer navigation">
+
+                <a href="../Role-based dashboards/lecturer-dashboard.html">
+                    Dashboard
+                </a>
+
+                <p class="nav-heading">meetMyStudent</p>
+
+                <a href="../meetMyStudent/notifications.html">
+                    Notifications
+                </a>
+
+                <a href="../meetMyStudent/support.html">
+                    Academic support
+                </a>
+
+                <p class="nav-heading">teachMyStudent</p>
+
+                <a href="../teachMyStudent/manage-courses.html">
+                    Course management
+                </a>
+
+                <a href="../teachMyStudent/materials.html">
+                    Learning materials
+                </a>
+
+                <a href="../teachMyStudent/manage-assignments.html">
+                    Manage assignments
+                </a>
+
+                <a href="../teachMyStudent/online-classes.html">
+                    Online classes
+                </a>
+
+                <p class="nav-heading">testMyStudent</p>
+
+                <a href="../testMyStudent/manage-exams.html">
+                    Manage examinations
+                </a>
+
+                <p class="nav-heading">gradeMyStudent</p>
+
+                <a href="marking.html"
+                   class="active"
+                   aria-current="page">
+                    Mark submissions
+                </a>
+
+                <a href="manage-grades.html">
+                    Manage grades
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                NordWest LMS<br>
+                Academic prototype
+            </div>
+
+        </aside>
+
+        <main class="portal-main">
+
+            <header class="portal-header">
+
+                <div class="header-title">
+                    Marking and Assessment
+                </div>
+
+                <div class="header-account">
+
+                    <div class="user-avatar"
+                         aria-hidden="true">
+                        AM
+                    </div>
+
+                    <div class="account-details">
+                        <strong data-user-name></strong>
+                        <span>Lecturer</span>
+                    </div>
+
+                    <button type="button"
+                            class="outline-button"
+                            data-logout>
+                        Sign out
+                    </button>
+
+                </div>
+
+            </header>
+
+            <div class="portal-content">
+
+                <nav class="breadcrumb"
+                     aria-label="Breadcrumb">
+
+                    <a href="../Role-based dashboards/lecturer-dashboard.html">
+                        Dashboard
+                    </a>
+
+                    <span>/</span>
+                    <span>gradeMyStudent</span>
+                    <span>/</span>
+
+                    <span aria-current="page">
+                        Mark submissions
+                    </span>
+
+                </nav>
+
+                <div class="page-heading">
+
+                    <h1>Marking and assessment</h1>
+
+                    <p>
+                        Review student submissions, evaluate
+                        academic performance and provide
+                        constructive feedback.
+                    </p>
+
+                </div>
+
+                <section class="welcome-banner">
+
+                    <p class="eyebrow">gradeMyStudent</p>
+
+                    <h1>Support fair and consistent assessment</h1>
+
+                    <p>
+                        Combine automatic objective marking,
+                        lecturer judgement and responsible
+                        assessment assistance.
+                    </p>
+
+                    <p class="welcome-date">
+                        Academic year 2026–2027 · Semester 1
+                    </p>
+
+                </section>
+
+                <!-- Statistics -->
+
+                <section class="stats-grid">
+
+                    <article class="stat-card">
+                        <span>Total submissions</span>
+                        <strong id="markingTotalCount">0</strong>
+                    </article>
+
+                    <article class="stat-card">
+                        <span>Awaiting marking</span>
+                        <strong id="markingPendingCount">0</strong>
+                    </article>
+
+                    <article class="stat-card">
+                        <span>Awaiting publication</span>
+                        <strong id="markingReviewedCount">0</strong>
+                    </article>
+
+                    <article class="stat-card">
+                        <span>Published results</span>
+                        <strong id="markingPublishedCount">0</strong>
+                    </article>
+
+                </section>
+
+                <!-- Submission catalogue -->
+
+                <section class="content-card">
+
+                    <h2>Student submissions</h2>
+
+                    <div class="results-filters">
+
+                        <div class="form-group">
+
+                            <label for="markingSearch">
+                                Search submissions
+                            </label>
+
+                            <input type="search"
+                                   id="markingSearch"
+                                   placeholder="Student, assessment or course">
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="markingCourseFilter">
+                                Course
+                            </label>
+
+                            <select id="markingCourseFilter">
+                                <option value="all">
+                                    All courses
+                                </option>
+                            </select>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="markingTypeFilter">
+                                Assessment type
+                            </label>
+
+                            <select id="markingTypeFilter">
+                                <option value="all">
+                                    All assessments
+                                </option>
+                                <option value="assignment">
+                                    Coursework
+                                </option>
+                                <option value="examination">
+                                    Examination
+                                </option>
+                            </select>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="markingStatusFilter">
+                                Status
+                            </label>
+
+                            <select id="markingStatusFilter">
+                                <option value="all">
+                                    All statuses
+                                </option>
+                                <option value="pending">
+                                    Awaiting marking
+                                </option>
+                                <option value="reviewed">
+                                    Awaiting publication
+                                </option>
+                                <option value="published">
+                                    Published
+                                </option>
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <div class="notification-toolbar">
+
+                        <p id="markingResultCount"
+                           class="muted"
+                           aria-live="polite"></p>
+
+                        <button type="button"
+                                id="resetMarkingFilters"
+                                class="outline-button">
+                            Clear filters
+                        </button>
+
+                    </div>
+
+                    <p id="markingListFeedback"
+                       class="feedback-message"
+                       role="status"
+                       hidden></p>
+
+                    <div id="markingSubmissionList"></div>
+
+                    <div id="markingEmptyState"
+                         class="empty-state"
+                         hidden>
+
+                        <h3>No matching submissions</h3>
+
+                        <p>
+                            Try changing your search or filters.
+                        </p>
+
+                    </div>
+
+                </section>
+
+                <!-- Marking workspace -->
+
+                <section class="content-card marking-workspace"
+                         id="markingWorkspace"
+                         hidden>
+
+                    <div class="notification-toolbar">
+
+                        <h2>Assessment workspace</h2>
+
+                        <button type="button"
+                                id="closeMarkingWorkspace"
+                                class="outline-button">
+                            Close
+                        </button>
+
+                    </div>
+
+                    <p id="markingSelectedCourse"
+                       class="muted"></p>
+
+                    <h3 id="markingSelectedTitle"></h3>
+
+                    <div class="marking-student-details">
+
+                        <p id="markingSelectedStudent"></p>
+
+                        <p id="markingSelectedReference"></p>
+
+                        <p id="markingSelectedDate"></p>
+
+                    </div>
+
+                    <!-- Coursework review -->
+
+                    <div id="assignmentMarkingPanel"
+                         hidden>
+
+                        <h3>Submitted coursework</h3>
+
+                        <p id="markingSubmissionFilename"></p>
+
+                        <p id="markingSubmissionComment"
+                           class="muted"></p>
+
+                        <button type="button"
+                                id="downloadMarkingSubmission"
+                                class="service-button">
+                            Download submission
+                        </button>
+
+                    </div>
+
+                    <!-- Examination review -->
+
+                    <div id="examinationMarkingPanel"
+                         hidden>
+
+                        <div class="result-detail-summary">
+
+                            <div>
+                                <span>Automatic marks</span>
+                                <strong id="markingObjectiveScore">
+                                    0
+                                </strong>
+                            </div>
+
+                            <div>
+                                <span>Manual marks available</span>
+                                <strong id="markingManualMaximum">
+                                    0
+                                </strong>
+                            </div>
+
+                            <div>
+                                <span>Examination maximum</span>
+                                <strong id="markingExamMaximum">
+                                    0
+                                </strong>
+                            </div>
+
+                        </div>
+
+                        <h3>Question-by-question assessment</h3>
+
+                        <div id="markingQuestionList"></div>
+
+                    </div>
+
+                    <!-- AI assistance demonstration -->
+
+                    <section class="ai-assessment-panel"
+                             id="markingAiPanel">
+
+                        <span class="ai-assessment-label">
+                            Simulated AI assistance
+                        </span>
+
+                        <h3>Assessment support</h3>
+
+                        <p>
+                            Generate illustrative marking guidance
+                            to support lecturer review.
+                            Suggestions are not final grades.
+                        </p>
+
+                        <button type="button"
+                                id="generateMarkingSuggestion"
+                                class="outline-button">
+                            Generate assessment suggestion
+                        </button>
+
+                        <div id="markingSuggestionOutput"
+                             class="ai-suggestion-output"
+                             aria-live="polite"
+                             hidden></div>
+
+                        <p class="muted">
+                            Prototype simulation only.
+                            No external AI service is connected.
+                        </p>
+
+                    </section>
+
+                    <!-- Final lecturer assessment -->
+
+                    <form id="lecturerMarkingForm">
+
+                        <h3>Lecturer assessment</h3>
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+
+                                <label for="lecturerAwardedMarks">
+                                    Final awarded marks
+                                </label>
+
+                                <input type="number"
+                                       id="lecturerAwardedMarks"
+                                       min="0"
+                                       step="0.01"
+                                       required>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="lecturerMaximumMarks">
+                                    Maximum marks
+                                </label>
+
+                                <input type="number"
+                                       id="lecturerMaximumMarks"
+                                       readonly>
+
+                            </div>
+
+                        </div>
+
+                        <p id="lecturerMarkingPercentage"
+                           class="marking-percentage"
+                           aria-live="polite">
+                            Result: —
+                        </p>
+
+                        <div class="form-group">
+
+                            <label for="lecturerAssessmentFeedback">
+                                Academic feedback
+                            </label>
+
+                            <textarea id="lecturerAssessmentFeedback"
+                                      rows="5"
+                                      maxlength="3000"
+                                      required></textarea>
+
+                        </div>
+
+                        <div id="courseworkCompletionPanel"
+                             class="marking-confirmation"
+                             hidden>
+
+                            <label>
+
+                                <input type="checkbox"
+                                       id="confirmCourseworkCompletion">
+
+                                Confirm that the associated
+                                coursework requirement has
+                                been completed.
+
+                            </label>
+
+                        </div>
+
+                        <div class="marking-confirmation">
+
+                            <label>
+
+                                <input type="checkbox"
+                                       id="confirmLecturerReview"
+                                       required>
+
+                                I confirm that I have reviewed
+                                the submitted work and accept
+                                responsibility for the awarded
+                                marks and feedback.
+
+                            </label>
+
+                        </div>
+
+                        <div class="form-actions">
+
+                            <button type="submit"
+                                    id="saveLecturerAssessment"
+                                    class="primary-button compact-button">
+                                Save reviewed assessment
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                    <p id="markingWorkspaceFeedback"
+                       class="feedback-message"
+                       role="status"
+                       hidden></p>
+
+                </section>
+
+                <section class="information-panel">
+
+                    <h3>Academic assessment policy</h3>
+
+                    <p>
+                        Objective examination questions are
+                        automatically marked using configured
+                        correct answers.
+                    </p>
+
+                    <p>
+                        Written responses require lecturer
+                        assessment. Reviewed results remain
+                        unpublished until authorised publication.
+                    </p>
+
+                    <a href="manage-grades.html"
+                       class="text-link">
+                        Continue to grade management
+                    </a>
+
+                </section>
+
+                <section class="privacy-notice">
+
+                    <h3>Responsible assessment assistance</h3>
+
+                    <p>
+                        Assessment suggestions are illustrative.
+                        Lecturer judgement remains essential
+                        for fairness, accuracy and academic
+                        accountability.
+                    </p>
+
+                </section>
+
+                <footer class="portal-footer">
+
+                    NordWest Business School · 2026–2027
+
+                    <br>
+
+                    Academic prototype · Fictional records
+
+                </footer>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,652 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Examination Office | NordWest LMS</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <script src="../js/app.js" defer></script>
+
+</head>
+
+<body class="portal-page" data-role="exam">
+
+    <div class="portal-layout">
+
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+
+                <div class="brand-name">
+                    NordWest
+                    <span class="brand-symbol">◆</span>
+                </div>
+
+                <div class="brand-subtitle">
+                    Business School
+                </div>
+
+            </div>
+
+            <p class="nav-heading">
+                Administration portal
+            </p>
+
+            <nav class="sidebar-nav"
+                 aria-label="Examination Office navigation">
+
+                <p class="nav-heading">
+                    Examination Office
+                </p>
+
+                <a href="#examOfficeOverview"
+                   class="active">
+                    Examination overview
+                </a>
+
+                <a href="#officeExaminationCatalogue">
+                    Examination catalogue
+                </a>
+
+                <a href="#officeRegistrationSection">
+                    Student registrations
+                </a>
+
+                <a href="#officeEligibilitySection">
+                    Eligibility verification
+                </a>
+
+                <a href="#officeAssessmentSection">
+                    Assessment monitoring
+                </a>
+
+                <a href="#officeReportingSection">
+                    Examination reporting
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                NordWest LMS<br>
+                Academic prototype
+            </div>
+
+        </aside>
+
+        <main class="portal-main">
+
+            <header class="portal-header">
+
+                <div class="header-title">
+                    Examination Office
+                </div>
+
+                <div class="header-account">
+
+                    <div class="user-avatar"
+                         aria-hidden="true">
+                        MS
+                    </div>
+
+                    <div class="account-details">
+
+                        <strong data-user-name></strong>
+
+                        <span>Examination Office Manager</span>
+
+                    </div>
+
+                    <button type="button"
+                            class="outline-button"
+                            data-logout>
+                        Sign out
+                    </button>
+
+                </div>
+
+            </header>
+
+            <div class="portal-content">
+
+                <nav class="breadcrumb"
+                     aria-label="Breadcrumb">
+
+                    <span>Administration</span>
+
+                    <span>/</span>
+
+                    <span aria-current="page">
+                        Examination Office
+                    </span>
+
+                </nav>
+
+                <div class="page-heading"
+                     id="examOfficeOverview">
+
+                    <h1>Examination Office</h1>
+
+                    <p>
+                        Monitor examination administration,
+                        student participation and academic
+                        assessment outcomes.
+                    </p>
+
+                </div>
+
+                <section class="welcome-banner">
+
+                    <p class="eyebrow">
+                        Examination administration
+                    </p>
+
+                    <h1>Welcome, Markus</h1>
+
+                    <p>
+                        Support reliable examination operations
+                        through eligibility verification,
+                        registration monitoring and academic
+                        result oversight.
+                    </p>
+
+                    <p class="welcome-date">
+                        Academic year 2026–2027 · Semester 1
+                    </p>
+
+                </section>
+
+                <!-- Examination statistics -->
+
+                <section class="stats-grid">
+
+                    <article class="stat-card">
+
+                        <span>Published examinations</span>
+
+                        <strong id="officeExamCount">0</strong>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <span>Confirmed registrations</span>
+
+                        <strong id="officeRegistrationCount">
+                            0
+                        </strong>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <span>Examination submissions</span>
+
+                        <strong id="officeSubmissionCount">
+                            0
+                        </strong>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <span>Published examination results</span>
+
+                        <strong id="officePublishedCount">
+                            0
+                        </strong>
+
+                    </article>
+
+                </section>
+
+                <!-- Examination catalogue -->
+
+                <section class="content-card admin-section"
+                         id="officeExaminationCatalogue">
+
+                    <h2>Examination catalogue</h2>
+
+                    <p class="muted">
+                        Monitor scheduled examinations and
+                        their publication status.
+                    </p>
+
+                    <div class="results-filters">
+
+                        <div class="form-group">
+
+                            <label for="officeExamSearch">
+                                Search examinations
+                            </label>
+
+                            <input type="search"
+                                   id="officeExamSearch"
+                                   placeholder="Examination, course or lecturer">
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="officeExamFilter">
+                                Examination status
+                            </label>
+
+                            <select id="officeExamFilter">
+
+                                <option value="all">
+                                    All examinations
+                                </option>
+
+                                <option value="published">
+                                    Published
+                                </option>
+
+                                <option value="draft">
+                                    Draft
+                                </option>
+
+                                <option value="cancelled">
+                                    Cancelled
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <div id="officeExamList"></div>
+
+                    <div id="officeExamEmpty"
+                         class="empty-state"
+                         hidden>
+
+                        <h3>No matching examinations</h3>
+
+                        <p>Change your search or filters.</p>
+
+                    </div>
+
+                </section>
+
+                <!-- Student registrations -->
+
+                <section class="content-card admin-section"
+                         id="officeRegistrationSection">
+
+                    <h2>Student examination registrations</h2>
+
+                    <p class="muted">
+                        Monitor confirmed and cancelled
+                        examination registrations.
+                    </p>
+
+                    <div class="results-filters">
+
+                        <div class="form-group">
+
+                            <label for="officeRegistrationSearch">
+                                Search registrations
+                            </label>
+
+                            <input type="search"
+                                   id="officeRegistrationSearch"
+                                   placeholder="Student, course or reference">
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="officeRegistrationFilter">
+                                Registration status
+                            </label>
+
+                            <select id="officeRegistrationFilter">
+
+                                <option value="all">
+                                    All registrations
+                                </option>
+
+                                <option value="confirmed">
+                                    Confirmed
+                                </option>
+
+                                <option value="cancelled">
+                                    Cancelled
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <div id="officeRegistrationList"></div>
+
+                    <div id="officeRegistrationEmpty"
+                         class="empty-state"
+                         hidden>
+
+                        <h3>No matching registrations</h3>
+
+                        <p>
+                            No registration records match
+                            the selected filters.
+                        </p>
+
+                    </div>
+
+                </section>
+
+                <!-- Eligibility verification -->
+
+                <section class="content-card admin-section"
+                         id="officeEligibilitySection">
+
+                    <h2>Examination eligibility verification</h2>
+
+                    <p class="muted">
+                        Verify student enrolment and coursework
+                        completion before examination registration.
+                    </p>
+
+                    <form id="officeEligibilityForm">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+
+                                <label for="officeEligibilityStudent">
+                                    Select student
+                                </label>
+
+                                <select id="officeEligibilityStudent"
+                                        required>
+
+                                    <option value="">
+                                        Choose a student
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="officeEligibilityExam">
+                                    Select examination
+                                </label>
+
+                                <select id="officeEligibilityExam"
+                                        required>
+
+                                    <option value="">
+                                        Choose an examination
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                        <button type="submit"
+                                class="primary-button compact-button">
+                            Verify eligibility
+                        </button>
+
+                    </form>
+
+                    <div id="officeEligibilityResult"
+                         class="office-eligibility-result"
+                         aria-live="polite"
+                         hidden>
+                    </div>
+
+                </section>
+
+                <!-- Assessment monitoring -->
+
+                <section class="content-card admin-section"
+                         id="officeAssessmentSection">
+
+                    <h2>Examination assessment monitoring</h2>
+
+                    <p class="muted">
+                        Monitor submitted examinations,
+                        marking progress and result publication.
+                    </p>
+
+                    <div class="office-assessment-summary">
+
+                        <article>
+
+                            <span>Awaiting review</span>
+
+                            <strong id="officePendingCount">
+                                0
+                            </strong>
+
+                        </article>
+
+                        <article>
+
+                            <span>Reviewed</span>
+
+                            <strong id="officeReviewedCount">
+                                0
+                            </strong>
+
+                        </article>
+
+                        <article>
+
+                            <span>Approved</span>
+
+                            <strong id="officeApprovedCount">
+                                0
+                            </strong>
+
+                        </article>
+
+                        <article>
+
+                            <span>Published</span>
+
+                            <strong id="officeAssessmentPublished">
+                                0
+                            </strong>
+
+                        </article>
+
+                    </div>
+
+                    <div class="results-filters">
+
+                        <div class="form-group">
+
+                            <label for="officeAssessmentSearch">
+                                Search submissions
+                            </label>
+
+                            <input type="search"
+                                   id="officeAssessmentSearch"
+                                   placeholder="Student, examination or course">
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="officeAssessmentFilter">
+                                Assessment status
+                            </label>
+
+                            <select id="officeAssessmentFilter">
+
+                                <option value="all">
+                                    All assessments
+                                </option>
+
+                                <option value="awaiting-review">
+                                    Awaiting review
+                                </option>
+
+                                <option value="reviewed">
+                                    Reviewed
+                                </option>
+
+                                <option value="approved">
+                                    Approved
+                                </option>
+
+                                <option value="published">
+                                    Published
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <div id="officeAssessmentList"></div>
+
+                    <div id="officeAssessmentEmpty"
+                         class="empty-state"
+                         hidden>
+
+                        <h3>No matching submissions</h3>
+
+                        <p>
+                            Change the assessment filters.
+                        </p>
+
+                    </div>
+
+                </section>
+
+                <!-- Examination reporting -->
+
+                <section class="content-card admin-section"
+                         id="officeReportingSection">
+
+                    <h2>Examination reporting</h2>
+
+                    <p>
+                        Export examination administration
+                        summaries for academic monitoring
+                        and operational reporting.
+                    </p>
+
+                    <div class="office-report-grid">
+
+                        <article>
+
+                            <h3>Examination catalogue report</h3>
+
+                            <p>
+                                Examination schedules, courses,
+                                publication status, registration
+                                totals and submission totals.
+                            </p>
+
+                            <button type="button"
+                                    id="exportOfficeExamReport"
+                                    class="service-button">
+                                Download CSV report
+                            </button>
+
+                        </article>
+
+                        <article>
+
+                            <h3>Assessment status report</h3>
+
+                            <p>
+                                Examination submission totals
+                                grouped by marking and
+                                publication status.
+                            </p>
+
+                            <button type="button"
+                                    id="exportOfficeAssessmentReport"
+                                    class="service-button">
+                                Download CSV report
+                            </button>
+
+                        </article>
+
+                    </div>
+
+                    <p id="officeReportFeedback"
+                       class="feedback-message"
+                       role="status"
+                       hidden></p>
+
+                </section>
+
+                <section class="information-panel">
+
+                    <h3>Examination Office responsibilities</h3>
+
+                    <p>
+                        Examination Office personnel monitor
+                        examination participation, coursework
+                        eligibility and assessment completion.
+                    </p>
+
+                    <p>
+                        Lecturer marking, result approval and
+                        publication remain separate academic
+                        responsibilities.
+                    </p>
+
+                </section>
+
+                <section class="privacy-notice">
+
+                    <h3>Examination record protection</h3>
+
+                    <p>
+                        Examination records are available
+                        for authorised monitoring only.
+                        Examination answers and awarded
+                        marks cannot be modified through
+                        this interface.
+                    </p>
+
+                    <p>
+                        Exported reports contain aggregate
+                        examination information rather than
+                        individual student answers or marks.
+                    </p>
+
+                </section>
+
+                <footer class="portal-footer">
+
+                    NordWest Business School · 2026–2027
+
+                    <br>
+
+                    Academic prototype · Fictional records
+
+                </footer>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

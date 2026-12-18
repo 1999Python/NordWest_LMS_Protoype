@@ -1,0 +1,839 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Examination Management | NordWest LMS</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <script src="../js/app.js" defer></script>
+
+</head>
+
+<body class="portal-page" data-role="lecturer">
+
+    <div class="portal-layout">
+
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+
+                <div class="brand-name">
+                    NordWest
+                    <span class="brand-symbol">◆</span>
+                </div>
+
+                <div class="brand-subtitle">
+                    Business School
+                </div>
+
+            </div>
+
+            <p class="nav-heading">Lecturer portal</p>
+
+            <nav class="sidebar-nav"
+                 aria-label="Lecturer navigation">
+
+                <a href="../Role-based dashboards/lecturer-dashboard.html">
+                    Dashboard
+                </a>
+
+                <p class="nav-heading">meetMyStudent</p>
+
+                <a href="../meetMyStudent/notifications.html">
+                    Notifications
+                </a>
+
+                <a href="../meetMyStudent/support.html">
+                    Academic support
+                </a>
+
+                <p class="nav-heading">teachMyStudent</p>
+
+                <a href="../teachMyStudent/manage-courses.html">
+                    Course management
+                </a>
+
+                <a href="../teachMyStudent/materials.html">
+                    Learning materials
+                </a>
+
+                <a href="../teachMyStudent/manage-assignments.html">
+                    Manage assignments
+                </a>
+
+                <a href="../teachMyStudent/online-classes.html">
+                    Online classes
+                </a>
+
+                <p class="nav-heading">testMyStudent</p>
+
+                <a href="manage-exams.html"
+                   class="active"
+                   aria-current="page">
+                    Manage examinations
+                </a>
+
+                <p class="nav-heading">gradeMyStudent</p>
+
+                <a href="../gradeMyStudent/marking.html">
+                    Mark submissions
+                </a>
+
+                <a href="../gradeMyStudent/manage-grades.html">
+                    Manage grades
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                NordWest LMS<br>
+                Academic prototype
+            </div>
+
+        </aside>
+
+
+        <main class="portal-main">
+
+            <header class="portal-header">
+
+                <div class="header-title">
+                    Examination Management
+                </div>
+
+                <div class="header-account">
+
+                    <div class="user-avatar"
+                         aria-hidden="true">
+                        AM
+                    </div>
+
+                    <div class="account-details">
+
+                        <strong data-user-name></strong>
+
+                        <span>Lecturer</span>
+
+                    </div>
+
+                    <button type="button"
+                            class="outline-button"
+                            data-logout>
+                        Sign out
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <div class="portal-content">
+
+                <nav class="breadcrumb"
+                     aria-label="Breadcrumb">
+
+                    <a href="../Role-based dashboards/lecturer-dashboard.html">
+                        Dashboard
+                    </a>
+
+                    <span>/</span>
+                    <span>testMyStudent</span>
+                    <span>/</span>
+
+                    <span aria-current="page">
+                        Manage examinations
+                    </span>
+
+                </nav>
+
+
+                <div class="page-heading">
+
+                    <h1>Examination management</h1>
+
+                    <p>
+                        Create, configure and manage examinations
+                        for your assigned courses.
+                    </p>
+
+                </div>
+
+
+                <section class="welcome-banner">
+
+                    <p class="eyebrow">testMyStudent</p>
+
+                    <h1>Deliver meaningful academic assessments</h1>
+
+                    <p>
+                        Design structured examinations,
+                        manage student registrations and
+                        support consistent assessment practices.
+                    </p>
+
+                    <p class="welcome-date">
+                        Academic year 2026–2027 · Semester 1
+                    </p>
+
+                </section>
+
+
+                <!-- Statistics -->
+
+                <section class="stats-grid">
+
+                    <article class="stat-card">
+
+                        <span>Total examinations</span>
+
+                        <strong id="managedExamCount">0</strong>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <span>Published examinations</span>
+
+                        <strong id="publishedExamCount">0</strong>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <span>Draft examinations</span>
+
+                        <strong id="draftExamCount">0</strong>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <span>Confirmed registrations</span>
+
+                        <strong id="managedRegistrationCount">0</strong>
+
+                    </article>
+
+                </section>
+
+
+                <!-- Examination creation -->
+
+                <section class="content-card"
+                         id="examManagementFormSection">
+
+                    <h2 id="examManagementFormHeading">
+                        Create examination
+                    </h2>
+
+                    <p class="muted">
+                        Create a draft examination before
+                        configuring its questions.
+                    </p>
+
+                    <form id="examManagementForm">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+
+                                <label for="managedExamCourse">
+                                    Assigned course
+                                </label>
+
+                                <select id="managedExamCourse"
+                                        required>
+                                </select>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="managedExamTitle">
+                                    Examination title
+                                </label>
+
+                                <input type="text"
+                                       id="managedExamTitle"
+                                       maxlength="120"
+                                       required>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="managedExamDate">
+                                    Examination date
+                                </label>
+
+                                <input type="date"
+                                       id="managedExamDate"
+                                       required>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="managedExamTime">
+                                    Start time (Germany)
+                                </label>
+
+                                <input type="time"
+                                       id="managedExamTime"
+                                       required>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="managedExamDuration">
+                                    Duration in minutes
+                                </label>
+
+                                <input type="number"
+                                       id="managedExamDuration"
+                                       min="15"
+                                       max="240"
+                                       value="90"
+                                       required>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="managedExamMaxMarks">
+                                    Maximum marks
+                                </label>
+
+                                <input type="number"
+                                       id="managedExamMaxMarks"
+                                       min="1"
+                                       max="1000"
+                                       value="100"
+                                       required>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="managedExamDeadlineDate">
+                                    Registration deadline date
+                                </label>
+
+                                <input type="date"
+                                       id="managedExamDeadlineDate"
+                                       required>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="managedExamDeadlineTime">
+                                    Registration deadline time (Germany)
+                                </label>
+
+                                <input type="time"
+                                       id="managedExamDeadlineTime"
+                                       value="23:59"
+                                       required>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="managedExamDescription">
+                                Examination description
+                            </label>
+
+                            <textarea id="managedExamDescription"
+                                      rows="4"
+                                      maxlength="500"
+                                      required></textarea>
+
+                        </div>
+
+
+                        <div class="form-actions">
+
+                            <button type="submit"
+                                    id="saveManagedExam"
+                                    class="primary-button compact-button">
+                                Create examination draft
+                            </button>
+
+                            <button type="button"
+                                    id="resetManagedExamForm"
+                                    class="outline-button">
+                                Reset form
+                            </button>
+
+                        </div>
+
+
+                        <p id="examManagementFormFeedback"
+                           class="feedback-message"
+                           role="status"
+                           hidden>
+                        </p>
+
+                    </form>
+
+                </section>
+
+
+                <!-- Examination catalogue -->
+
+                <section class="content-card exam-management-section">
+
+                    <h2>My examinations</h2>
+
+                    <div class="notification-filters">
+
+                        <div class="form-group">
+
+                            <label for="managedExamSearch">
+                                Search examinations
+                            </label>
+
+                            <input type="search"
+                                   id="managedExamSearch"
+                                   placeholder="Title or course code">
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="managedExamFilter">
+                                Examination status
+                            </label>
+
+                            <select id="managedExamFilter">
+
+                                <option value="all">All examinations</option>
+
+                                <option value="draft">Draft</option>
+
+                                <option value="published">Published</option>
+
+                                <option value="cancelled">Cancelled</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <p id="managedExamResultCount"
+                       class="muted"
+                       aria-live="polite">
+                    </p>
+
+                    <p id="managedExamFeedback"
+                       class="feedback-message"
+                       role="status"
+                       hidden>
+                    </p>
+
+                    <div id="managedExamList"></div>
+
+                    <div id="managedExamEmptyState"
+                         class="empty-state"
+                         hidden>
+
+                        <div class="empty-state-symbol">?</div>
+
+                        <h3>No matching examinations</h3>
+
+                        <p>Try changing your search or filters.</p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Question configuration -->
+
+                <section class="content-card exam-management-section"
+                         id="examQuestionBuilder"
+                         hidden>
+
+                    <div class="notification-toolbar">
+
+                        <h2>Examination question builder</h2>
+
+                        <button type="button"
+                                id="closeExamQuestionBuilder"
+                                class="outline-button">
+                            Close
+                        </button>
+
+                    </div>
+
+                    <h3 id="questionBuilderExamTitle"></h3>
+
+                    <div class="question-builder-summary">
+
+                        <div>
+
+                            <span>Configured questions</span>
+
+                            <strong id="configuredQuestionCount">0</strong>
+
+                        </div>
+
+                        <div>
+
+                            <span>Allocated marks</span>
+
+                            <strong id="allocatedQuestionMarks">0</strong>
+
+                        </div>
+
+                        <div>
+
+                            <span>Required marks</span>
+
+                            <strong id="requiredQuestionMarks">0</strong>
+
+                        </div>
+
+                    </div>
+
+                    <p id="questionConfigurationStatus"
+                       class="feedback-message"
+                       role="status">
+                    </p>
+
+                    <div id="configuredQuestionList"></div>
+
+
+                    <form id="examQuestionForm">
+
+                        <h3 id="examQuestionFormHeading">
+                            Add examination question
+                        </h3>
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+
+                                <label for="builderQuestionType">
+                                    Question type
+                                </label>
+
+                                <select id="builderQuestionType">
+
+                                    <option value="multiple-choice">
+                                        Multiple-choice
+                                    </option>
+
+                                    <option value="yes-no">
+                                        Yes / No
+                                    </option>
+
+                                    <option value="mathematical">
+                                        Mathematical
+                                    </option>
+
+                                    <option value="essay">
+                                        Essay
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="builderQuestionMarks">
+                                    Allocated marks
+                                </label>
+
+                                <input type="number"
+                                       id="builderQuestionMarks"
+                                       min="1"
+                                       max="1000"
+                                       required>
+
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="builderQuestionPrompt">
+                                Question text
+                            </label>
+
+                            <textarea id="builderQuestionPrompt"
+                                      rows="4"
+                                      maxlength="2000"
+                                      required></textarea>
+
+                        </div>
+
+
+                        <!-- Multiple-choice configuration -->
+
+                        <div id="multipleChoiceConfiguration">
+
+                            <div class="form-grid">
+
+                                <div class="form-group">
+
+                                    <label for="builderOptionA">Option A</label>
+
+                                    <input type="text"
+                                           id="builderOptionA"
+                                           maxlength="300">
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="builderOptionB">Option B</label>
+
+                                    <input type="text"
+                                           id="builderOptionB"
+                                           maxlength="300">
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="builderOptionC">Option C</label>
+
+                                    <input type="text"
+                                           id="builderOptionC"
+                                           maxlength="300">
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="builderOptionD">Option D</label>
+
+                                    <input type="text"
+                                           id="builderOptionD"
+                                           maxlength="300">
+
+                                </div>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="builderCorrectOption">
+                                    Correct answer
+                                </label>
+
+                                <select id="builderCorrectOption">
+
+                                    <option value="0">Option A</option>
+                                    <option value="1">Option B</option>
+                                    <option value="2">Option C</option>
+                                    <option value="3">Option D</option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Yes/no configuration -->
+
+                        <div id="yesNoConfiguration" hidden>
+
+                            <div class="form-group">
+
+                                <label for="builderYesNoAnswer">
+                                    Correct answer
+                                </label>
+
+                                <select id="builderYesNoAnswer">
+
+                                    <option value="Yes">Yes</option>
+
+                                    <option value="No">No</option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Mathematical configuration -->
+
+                        <div id="mathematicalConfiguration" hidden>
+
+                            <div class="form-grid">
+
+                                <div class="form-group">
+
+                                    <label for="builderNumericAnswer">
+                                        Correct numerical answer
+                                    </label>
+
+                                    <input type="number"
+                                           id="builderNumericAnswer"
+                                           step="any">
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="builderNumericTolerance">
+                                        Accepted numerical tolerance
+                                    </label>
+
+                                    <input type="number"
+                                           id="builderNumericTolerance"
+                                           min="0"
+                                           step="any"
+                                           value="0.01">
+
+                                </div>
+
+                            </div>
+
+                            <p class="muted">
+                                Answers within the configured
+                                tolerance will be accepted.
+                            </p>
+
+                        </div>
+
+
+                        <!-- Essay configuration -->
+
+                        <div id="essayConfiguration"
+                             class="information-panel"
+                             hidden>
+
+                            <h3>Manual academic assessment</h3>
+
+                            <p>
+                                Essay questions require lecturer
+                                review before final marks can
+                                be approved and published.
+                            </p>
+
+                        </div>
+
+
+                        <div class="form-actions">
+
+                            <button type="submit"
+                                    id="saveExamQuestion"
+                                    class="primary-button compact-button">
+                                Add question
+                            </button>
+
+                            <button type="button"
+                                    id="resetExamQuestionForm"
+                                    class="outline-button">
+                                Reset question
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                    <p id="questionBuilderFeedback"
+                       class="feedback-message"
+                       role="status"
+                       hidden>
+                    </p>
+
+                </section>
+
+
+                <!-- Student registrations -->
+
+                <section class="content-card exam-management-section"
+                         id="examRegistrationManagementPanel"
+                         hidden>
+
+                    <div class="notification-toolbar">
+
+                        <h2>Student examination registrations</h2>
+
+                        <button type="button"
+                                id="closeRegistrationManagement"
+                                class="outline-button">
+                            Close
+                        </button>
+
+                    </div>
+
+                    <h3 id="registrationManagementExamTitle"></h3>
+
+                    <div id="managedExamRegistrationList"></div>
+
+                </section>
+
+
+                <section class="information-panel">
+
+                    <h3>Academic record protection</h3>
+
+                    <p>
+                        Examinations with confirmed registrations
+                        cannot be edited or cancelled through
+                        this lecturer interface.
+                    </p>
+
+                    <p>
+                        Existing examination attempts and
+                        submissions are protected from
+                        examination configuration changes.
+                    </p>
+
+                </section>
+
+
+                <section class="privacy-notice">
+
+                    <h3>Prototype information</h3>
+
+                    <p>
+                        Examination configuration and registration
+                        records are maintained locally using
+                        fictional academic data.
+                    </p>
+
+                </section>
+
+
+                <footer class="portal-footer">
+
+                    NordWest Business School · 2026–2027
+
+                    <br>
+
+                    Academic prototype · Fictional records
+
+                </footer>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

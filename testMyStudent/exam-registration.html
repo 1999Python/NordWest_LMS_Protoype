@@ -1,0 +1,505 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Examination Registration | NordWest LMS</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <script src="../js/app.js" defer></script>
+
+</head>
+
+<body class="portal-page" data-role="student">
+
+    <div class="portal-layout">
+
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+
+                <div class="brand-name">
+                    NordWest
+                    <span class="brand-symbol">◆</span>
+                </div>
+
+                <div class="brand-subtitle">
+                    Business School
+                </div>
+
+            </div>
+
+            <p class="nav-heading">Student portal</p>
+
+            <nav class="sidebar-nav"
+                 aria-label="Student navigation">
+
+                <a href="../Role-based dashboards/student-dashboard.html">
+                    Dashboard
+                </a>
+
+                <p class="nav-heading">meetMyStudent</p>
+
+                <a href="../meetMyStudent/student-profile.html">
+                    My profile
+                </a>
+
+                <a href="../meetMyStudent/notifications.html">
+                    Notifications
+                </a>
+
+                <a href="../meetMyStudent/support.html">
+                    Student support
+                </a>
+
+                <p class="nav-heading">teachMyStudent</p>
+
+                <a href="../teachMyStudent/courses.html">
+                    My courses
+                </a>
+
+                <a href="../teachMyStudent/materials.html">
+                    Learning materials
+                </a>
+
+                <a href="../teachMyStudent/assignments.html">
+                    Assignments
+                </a>
+
+                <a href="../teachMyStudent/online-classes.html">
+                    Online classes
+                </a>
+
+                <p class="nav-heading">testMyStudent</p>
+
+                <a href="exam-registration.html"
+                   class="active"
+                   aria-current="page">
+                    Exam registration
+                </a>
+
+                <a href="examination.html">
+                    Examination portal
+                </a>
+
+                <p class="nav-heading">gradeMyStudent</p>
+
+                <a href="../gradeMyStudent/results.html">
+                    My results
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                NordWest LMS<br>
+                Academic prototype
+            </div>
+
+        </aside>
+
+
+        <main class="portal-main">
+
+            <header class="portal-header">
+
+                <div class="header-title">
+                    Examination Registration
+                </div>
+
+                <div class="header-account">
+
+                    <div class="user-avatar"
+                         aria-hidden="true">
+                        SB
+                    </div>
+
+                    <div class="account-details">
+
+                        <strong data-user-name></strong>
+
+                        <span>Student</span>
+
+                    </div>
+
+                    <button type="button"
+                            class="outline-button"
+                            data-logout>
+                        Sign out
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <div class="portal-content">
+
+                <nav class="breadcrumb"
+                     aria-label="Breadcrumb">
+
+                    <a href="../Role-based dashboards/student-dashboard.html">
+                        Dashboard
+                    </a>
+
+                    <span>/</span>
+                    <span>testMyStudent</span>
+                    <span>/</span>
+
+                    <span aria-current="page">
+                        Exam registration
+                    </span>
+
+                </nav>
+
+
+                <div class="page-heading">
+
+                    <h1>Examination registration</h1>
+
+                    <p>
+                        Review your examination eligibility
+                        and register for upcoming assessments.
+                    </p>
+
+                </div>
+
+
+                <section class="welcome-banner">
+
+                    <p class="eyebrow">
+                        testMyStudent
+                    </p>
+
+                    <h1>Prepare for your next milestone</h1>
+
+                    <p>
+                        Complete your coursework requirements
+                        and register for examinations to
+                        progress in your academic programme.
+                    </p>
+
+                    <p class="welcome-date">
+                        Academic year 2026–2027 · Semester 1
+                    </p>
+
+                </section>
+
+
+                <!-- Eligibility information -->
+
+                <section class="exam-eligibility-banner">
+
+                    <h3>Examination eligibility requirements</h3>
+
+                    <p>
+                        Students must complete all required
+                        coursework before registering for
+                        an examination.
+                    </p>
+
+                    <p>
+                        Submitted assignments awaiting academic
+                        review do not count as completed coursework.
+                    </p>
+
+                    <a href="../teachMyStudent/courses.html"
+                       class="text-link">
+                        Review my coursework →
+                    </a>
+
+                </section>
+
+
+                <!-- Statistics -->
+
+                <section class="stats-grid">
+
+                    <article class="stat-card">
+
+                        <span>Available examinations</span>
+
+                        <strong id="availableExamCount">0</strong>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <span>Eligible to register</span>
+
+                        <strong id="eligibleExamCount">0</strong>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <span>Coursework incomplete</span>
+
+                        <strong id="ineligibleExamCount">0</strong>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <span>Registered examinations</span>
+
+                        <strong id="registeredExamCount">0</strong>
+
+                    </article>
+
+                </section>
+
+
+                <!-- Examination catalogue -->
+
+                <section class="content-card">
+
+                    <h2>Available examinations</h2>
+
+                    <div class="notification-filters">
+
+                        <div class="form-group">
+
+                            <label for="examRegistrationSearch">
+                                Search examinations
+                            </label>
+
+                            <input type="search"
+                                   id="examRegistrationSearch"
+                                   placeholder="Examination title or course">
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="examEligibilityFilter">
+                                Registration status
+                            </label>
+
+                            <select id="examEligibilityFilter">
+
+                                <option value="all">
+                                    All examinations
+                                </option>
+
+                                <option value="eligible">
+                                    Eligible
+                                </option>
+
+                                <option value="ineligible">
+                                    Not eligible
+                                </option>
+
+                                <option value="registered">
+                                    Registered
+                                </option>
+
+                                <option value="closed">
+                                    Registration closed
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <p id="examRegistrationResultCount"
+                       class="muted"
+                       aria-live="polite">
+                    </p>
+
+
+                    <p id="examRegistrationFeedback"
+                       class="feedback-message"
+                       role="status"
+                       aria-live="polite"
+                       hidden>
+                    </p>
+
+
+                    <div id="examRegistrationList"></div>
+
+
+                    <div id="examRegistrationEmptyState"
+                         class="empty-state"
+                         hidden>
+
+                        <div class="empty-state-symbol">?</div>
+
+                        <h3>No matching examinations</h3>
+
+                        <p>
+                            Try changing your search or filters.
+                        </p>
+
+                        <button type="button"
+                                id="resetExamRegistrationFilters"
+                                class="outline-button">
+                            Clear filters
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Registration confirmation -->
+
+                <section class="content-card"
+                         id="examConfirmationPanel"
+                         hidden>
+
+                    <div class="notification-toolbar">
+
+                        <h2>Registration confirmation</h2>
+
+                        <button type="button"
+                                id="closeExamConfirmation"
+                                class="outline-button">
+                            Close
+                        </button>
+
+                    </div>
+
+
+                    <div class="exam-confirmation-receipt">
+
+                        <h3>Examination registration confirmed</h3>
+
+                        <dl class="details-list">
+
+                            <div class="detail-row">
+
+                                <dt>Registration reference</dt>
+
+                                <dd id="examReceiptReference"></dd>
+
+                            </div>
+
+                            <div class="detail-row">
+
+                                <dt>Student</dt>
+
+                                <dd id="examReceiptStudent"></dd>
+
+                            </div>
+
+                            <div class="detail-row">
+
+                                <dt>Examination</dt>
+
+                                <dd id="examReceiptTitle"></dd>
+
+                            </div>
+
+                            <div class="detail-row">
+
+                                <dt>Examination date</dt>
+
+                                <dd id="examReceiptDate"></dd>
+
+                            </div>
+
+                            <div class="detail-row">
+
+                                <dt>Registered on</dt>
+
+                                <dd id="examReceiptRegistered"></dd>
+
+                            </div>
+
+                            <div class="detail-row">
+
+                                <dt>Status</dt>
+
+                                <dd>Confirmed</dd>
+
+                            </div>
+
+                        </dl>
+
+                    </div>
+
+                    <div class="form-actions">
+
+                        <button type="button"
+                                id="printExamConfirmation"
+                                class="outline-button">
+                            Print confirmation
+                        </button>
+
+                        <a href="examination.html"
+                           class="service-button">
+                            Examination portal
+                        </a>
+
+                    </div>
+
+                </section>
+
+
+                <section class="information-panel">
+
+                    <h3>Important examination information</h3>
+
+                    <p>
+                        Register before the published deadline.
+                        Examination dates and times are displayed
+                        using the Europe/Berlin time zone.
+                    </p>
+
+                    <p>
+                        Contact the examination office if your
+                        coursework records appear incorrect
+                        or you require academic assistance.
+                    </p>
+
+                    <a href="../meetMyStudent/support.html"
+                       class="text-link">
+                        Contact student support →
+                    </a>
+
+                </section>
+
+
+                <section class="privacy-notice">
+
+                    <h3>Prototype information</h3>
+
+                    <p>
+                        Examination eligibility is calculated
+                        using fictional coursework records.
+                        Registration confirmations are stored
+                        locally in the browser.
+                    </p>
+
+                </section>
+
+
+                <footer class="portal-footer">
+
+                    NordWest Business School · 2026–2027
+
+                    <br>
+
+                    Academic prototype · Fictional records
+
+                </footer>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

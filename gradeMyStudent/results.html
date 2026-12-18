@@ -1,0 +1,554 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Results | NordWest LMS</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <script src="../js/app.js" defer></script>
+
+</head>
+
+<body class="portal-page" data-role="student">
+
+    <div class="portal-layout">
+
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+
+                <div class="brand-name">
+                    NordWest
+                    <span class="brand-symbol">◆</span>
+                </div>
+
+                <div class="brand-subtitle">
+                    Business School
+                </div>
+
+            </div>
+
+            <p class="nav-heading">Student portal</p>
+
+            <nav class="sidebar-nav"
+                 aria-label="Student navigation">
+
+                <a href="../Role-based dashboards/student-dashboard.html">
+                    Dashboard
+                </a>
+
+                <p class="nav-heading">meetMyStudent</p>
+
+                <a href="../meetMyStudent/student-profile.html">
+                    My profile
+                </a>
+
+                <a href="../meetMyStudent/notifications.html">
+                    Notifications
+                </a>
+
+                <a href="../meetMyStudent/support.html">
+                    Student support
+                </a>
+
+                <p class="nav-heading">teachMyStudent</p>
+
+                <a href="../teachMyStudent/courses.html">
+                    My courses
+                </a>
+
+                <a href="../teachMyStudent/materials.html">
+                    Learning materials
+                </a>
+
+                <a href="../teachMyStudent/assignments.html">
+                    Assignments
+                </a>
+
+                <a href="../teachMyStudent/online-classes.html">
+                    Online classes
+                </a>
+
+                <p class="nav-heading">testMyStudent</p>
+
+                <a href="../testMyStudent/exam-registration.html">
+                    Exam registration
+                </a>
+
+                <a href="../testMyStudent/examination.html">
+                    Examination portal
+                </a>
+
+                <p class="nav-heading">gradeMyStudent</p>
+
+                <a href="results.html"
+                   class="active"
+                   aria-current="page">
+                    My results
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                NordWest LMS<br>
+                Academic prototype
+            </div>
+
+        </aside>
+
+
+        <main class="portal-main">
+
+            <header class="portal-header">
+
+                <div class="header-title">
+                    My Results
+                </div>
+
+                <div class="header-account">
+
+                    <div class="user-avatar"
+                         aria-hidden="true">
+                        SB
+                    </div>
+
+                    <div class="account-details">
+
+                        <strong data-user-name></strong>
+
+                        <span>Student</span>
+
+                    </div>
+
+                    <button type="button"
+                            class="outline-button"
+                            data-logout>
+                        Sign out
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <div class="portal-content">
+
+                <nav class="breadcrumb"
+                     aria-label="Breadcrumb">
+
+                    <a href="../Role-based dashboards/student-dashboard.html">
+                        Dashboard
+                    </a>
+
+                    <span>/</span>
+
+                    <span>gradeMyStudent</span>
+
+                    <span>/</span>
+
+                    <span aria-current="page">
+                        My results
+                    </span>
+
+                </nav>
+
+
+                <div class="page-heading">
+
+                    <h1>My academic results</h1>
+
+                    <p>
+                        Monitor your assessment results,
+                        academic performance and lecturer feedback.
+                    </p>
+
+                </div>
+
+
+                <section class="welcome-banner">
+
+                    <p class="eyebrow">gradeMyStudent</p>
+
+                    <h1>Understand your academic progress</h1>
+
+                    <p>
+                        Access your published results,
+                        reflect on academic feedback and
+                        identify opportunities for improvement.
+                    </p>
+
+                    <p class="welcome-date">
+                        Academic year 2026–2027 · Semester 1
+                    </p>
+
+                </section>
+
+
+                <!-- Results statistics -->
+
+                <section class="stats-grid">
+
+                    <article class="stat-card">
+
+                        <span>Published results</span>
+
+                        <strong id="publishedResultCount">
+                            0
+                        </strong>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <span>Awaiting marking</span>
+
+                        <strong id="awaitingMarkingCount">
+                            0
+                        </strong>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <span>Awaiting publication</span>
+
+                        <strong id="awaitingPublicationCount">
+                            0
+                        </strong>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <span>Average published result</span>
+
+                        <strong id="averagePublishedResult">
+                            —
+                        </strong>
+
+                    </article>
+
+                </section>
+
+
+                <!-- Academic performance -->
+
+                <section class="content-card">
+
+                    <h2>Academic performance</h2>
+
+                    <p class="muted">
+                        Performance is calculated using
+                        published assessment results only.
+                    </p>
+
+                    <div id="academicPerformanceList"
+                         class="academic-performance-list">
+                    </div>
+
+                    <div id="academicPerformanceEmpty"
+                         class="empty-state"
+                         hidden>
+
+                        <h3>No published results yet</h3>
+
+                        <p>
+                            Your academic performance will
+                            appear when results are published.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Results catalogue -->
+
+                <section class="content-card student-results-section">
+
+                    <h2>Assessment results</h2>
+
+                    <div class="results-filters">
+
+                        <div class="form-group">
+
+                            <label for="studentResultSearch">
+                                Search assessments
+                            </label>
+
+                            <input type="search"
+                                   id="studentResultSearch"
+                                   placeholder="Assessment or course">
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="studentResultCourse">
+                                Course
+                            </label>
+
+                            <select id="studentResultCourse">
+
+                                <option value="all">
+                                    All courses
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="studentResultType">
+                                Assessment type
+                            </label>
+
+                            <select id="studentResultType">
+
+                                <option value="all">
+                                    All assessments
+                                </option>
+
+                                <option value="assignment">
+                                    Coursework
+                                </option>
+
+                                <option value="examination">
+                                    Examination
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="studentResultStatus">
+                                Result status
+                            </label>
+
+                            <select id="studentResultStatus">
+
+                                <option value="all">
+                                    All statuses
+                                </option>
+
+                                <option value="published">
+                                    Published
+                                </option>
+
+                                <option value="awaiting-marking">
+                                    Awaiting marking
+                                </option>
+
+                                <option value="awaiting-publication">
+                                    Awaiting publication
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="notification-toolbar">
+
+                        <p id="studentResultCount"
+                           class="muted"
+                           aria-live="polite">
+                        </p>
+
+                        <button type="button"
+                                id="resetStudentResultFilters"
+                                class="outline-button">
+                            Clear filters
+                        </button>
+
+                    </div>
+
+
+                    <p id="studentResultAccessFeedback"
+                       class="feedback-message"
+                       role="status"
+                       hidden>
+                    </p>
+
+
+                    <div id="studentResultList"></div>
+
+
+                    <div id="studentResultEmpty"
+                         class="empty-state"
+                         hidden>
+
+                        <div class="empty-state-symbol">
+                            ?
+                        </div>
+
+                        <h3>No matching results</h3>
+
+                        <p>
+                            Try changing your search
+                            or assessment filters.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Detailed result -->
+
+                <section class="content-card student-results-section"
+                         id="studentResultDetails"
+                         hidden>
+
+                    <div class="notification-toolbar">
+
+                        <h2>Assessment result details</h2>
+
+                        <button type="button"
+                                id="closeStudentResultDetails"
+                                class="outline-button">
+                            Close
+                        </button>
+
+                    </div>
+
+                    <p id="selectedResultCourse"
+                       class="muted">
+                    </p>
+
+                    <h3 id="selectedResultTitle"></h3>
+
+
+                    <div class="result-detail-summary">
+
+                        <div>
+
+                            <span>Final marks</span>
+
+                            <strong id="selectedResultMarks">
+                            </strong>
+
+                        </div>
+
+                        <div>
+
+                            <span>Percentage</span>
+
+                            <strong id="selectedResultPercentage">
+                            </strong>
+
+                        </div>
+
+                        <div>
+
+                            <span>Status</span>
+
+                            <strong>Published</strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="result-feedback-panel">
+
+                        <h3>Lecturer feedback</h3>
+
+                        <p id="selectedResultFeedback"></p>
+
+                    </div>
+
+
+                    <div id="resultQuestionBreakdown"
+                         hidden>
+
+                        <h3>Examination marking breakdown</h3>
+
+                        <div id="resultQuestionList"></div>
+
+                    </div>
+
+
+                    <p id="selectedResultPublishedDate"
+                       class="muted">
+                    </p>
+
+                </section>
+
+
+                <section class="information-panel">
+
+                    <h3>Understanding your results</h3>
+
+                    <p>
+                        Submitted assessments must be reviewed
+                        and approved before final results
+                        are published.
+                    </p>
+
+                    <p>
+                        Provisional marks are not displayed
+                        while an assessment is awaiting
+                        marking or publication.
+                    </p>
+
+                    <a href="../meetMyStudent/support.html"
+                       class="text-link">
+                        Contact student support
+                    </a>
+
+                </section>
+
+
+                <section class="privacy-notice">
+
+                    <h3>Academic record privacy</h3>
+
+                    <p>
+                        This interface displays assessment
+                        records associated with your
+                        student account.
+                    </p>
+
+                    <p>
+                        The displayed average is an
+                        assessment-level average and
+                        does not represent an official
+                        degree classification.
+                    </p>
+
+                </section>
+
+
+                <footer class="portal-footer">
+
+                    NordWest Business School · 2026–2027
+
+                    <br>
+
+                    Academic prototype · Fictional records
+
+                </footer>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

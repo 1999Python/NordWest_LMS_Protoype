@@ -1,0 +1,695 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Examination Portal | NordWest LMS</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <script src="../js/app.js" defer></script>
+
+</head>
+
+<body class="portal-page" data-role="student">
+
+    <div class="portal-layout">
+
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+
+                <div class="brand-name">
+                    NordWest
+                    <span class="brand-symbol">◆</span>
+                </div>
+
+                <div class="brand-subtitle">
+                    Business School
+                </div>
+
+            </div>
+
+            <p class="nav-heading">Student portal</p>
+
+            <nav class="sidebar-nav"
+                 aria-label="Student navigation">
+
+                <a href="../Role-based dashboards/student-dashboard.html">
+                    Dashboard
+                </a>
+
+                <p class="nav-heading">meetMyStudent</p>
+
+                <a href="../meetMyStudent/student-profile.html">
+                    My profile
+                </a>
+
+                <a href="../meetMyStudent/notifications.html">
+                    Notifications
+                </a>
+
+                <a href="../meetMyStudent/support.html">
+                    Student support
+                </a>
+
+                <p class="nav-heading">teachMyStudent</p>
+
+                <a href="../teachMyStudent/courses.html">
+                    My courses
+                </a>
+
+                <a href="../teachMyStudent/materials.html">
+                    Learning materials
+                </a>
+
+                <a href="../teachMyStudent/assignments.html">
+                    Assignments
+                </a>
+
+                <a href="../teachMyStudent/online-classes.html">
+                    Online classes
+                </a>
+
+                <p class="nav-heading">testMyStudent</p>
+
+                <a href="exam-registration.html">
+                    Exam registration
+                </a>
+
+                <a href="examination.html"
+                   class="active"
+                   aria-current="page">
+                    Examination portal
+                </a>
+
+                <p class="nav-heading">gradeMyStudent</p>
+
+                <a href="../gradeMyStudent/results.html">
+                    My results
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                NordWest LMS<br>
+                Academic prototype
+            </div>
+
+        </aside>
+
+
+        <main class="portal-main">
+
+            <header class="portal-header">
+
+                <div class="header-title">
+                    Examination Portal
+                </div>
+
+                <div class="header-account">
+
+                    <div class="user-avatar"
+                         aria-hidden="true">
+                        SB
+                    </div>
+
+                    <div class="account-details">
+
+                        <strong data-user-name></strong>
+
+                        <span>Student</span>
+
+                    </div>
+
+                    <button type="button"
+                            class="outline-button"
+                            data-logout>
+                        Sign out
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <div class="portal-content">
+
+                <nav class="breadcrumb"
+                     aria-label="Breadcrumb">
+
+                    <a href="../Role-based dashboards/student-dashboard.html">
+                        Dashboard
+                    </a>
+
+                    <span>/</span>
+                    <span>testMyStudent</span>
+                    <span>/</span>
+
+                    <span aria-current="page">
+                        Examination portal
+                    </span>
+
+                </nav>
+
+
+                <div class="page-heading">
+
+                    <h1>Examination portal</h1>
+
+                    <p>
+                        Access registered examinations and
+                        complete your academic assessments.
+                    </p>
+
+                </div>
+
+
+                <section class="welcome-banner">
+
+                    <p class="eyebrow">
+                        testMyStudent
+                    </p>
+
+                    <h1>Demonstrate your knowledge</h1>
+
+                    <p>
+                        Complete your examinations in a
+                        structured digital learning environment.
+                    </p>
+
+                    <p class="welcome-date">
+                        Academic year 2026–2027 · Semester 1
+                    </p>
+
+                </section>
+
+
+                <section class="exam-eligibility-banner">
+
+                    <h3>Prototype examination mode</h3>
+
+                    <p>
+                        Registered and eligible students may
+                        complete demonstration examinations
+                        before their scheduled examination date.
+                    </p>
+
+                    <p>
+                        This feature is provided exclusively
+                        for academic prototype testing.
+                    </p>
+
+                </section>
+
+
+                <!-- Examination statistics -->
+
+                <section class="stats-grid">
+
+                    <article class="stat-card">
+
+                        <span>Registered examinations</span>
+
+                        <strong id="portalRegisteredCount">0</strong>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <span>Ready to start</span>
+
+                        <strong id="portalReadyCount">0</strong>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <span>In progress</span>
+
+                        <strong id="portalInProgressCount">0</strong>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <span>Submitted examinations</span>
+
+                        <strong id="portalSubmittedCount">0</strong>
+
+                    </article>
+
+                </section>
+
+
+                <p id="examPortalFeedback"
+                   class="feedback-message"
+                   role="status"
+                   aria-live="polite"
+                   hidden>
+                </p>
+
+
+                <!-- Registered examinations -->
+
+                <section class="content-card"
+                         id="registeredExaminationsSection">
+
+                    <h2>My registered examinations</h2>
+
+                    <p class="muted">
+                        Only confirmed and eligible examination
+                        registrations may be accessed.
+                    </p>
+
+                    <div id="registeredExaminationList"></div>
+
+
+                    <div id="registeredExaminationEmptyState"
+                         class="empty-state"
+                         hidden>
+
+                        <div class="empty-state-symbol">?</div>
+
+                        <h3>No registered examinations</h3>
+
+                        <p>
+                            Register for an eligible examination
+                            before accessing the examination portal.
+                        </p>
+
+                        <a href="exam-registration.html"
+                           class="service-button">
+                            Exam registration
+                        </a>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Examination instructions -->
+
+                <section class="content-card"
+                         id="examInstructionsPanel"
+                         hidden>
+
+                    <div class="notification-toolbar">
+
+                        <h2>Examination instructions</h2>
+
+                        <button type="button"
+                                id="closeExamInstructions"
+                                class="outline-button">
+                            Close
+                        </button>
+
+                    </div>
+
+                    <h3 id="instructionExamTitle"></h3>
+
+                    <div id="instructionExamDetails"
+                         class="exam-registration-metadata">
+                    </div>
+
+
+                    <div class="exam-instructions-box">
+
+                        <h3>Before you begin</h3>
+
+                        <ol>
+
+                            <li>
+                                Read each question carefully.
+                            </li>
+
+                            <li>
+                                You may navigate between questions
+                                before submitting your examination.
+                            </li>
+
+                            <li>
+                                Answers are saved locally as
+                                you complete each question.
+                            </li>
+
+                            <li>
+                                The examination timer begins
+                                when you start your attempt.
+                            </li>
+
+                            <li>
+                                Your examination will be submitted
+                                automatically when the time expires
+                                while the portal is active.
+                            </li>
+
+                            <li>
+                                Submitted examinations cannot
+                                be edited or attempted again.
+                            </li>
+
+                            <li>
+                                Objective questions are marked
+                                automatically. Essay questions
+                                require lecturer review.
+                            </li>
+
+                        </ol>
+
+                    </div>
+
+
+                    <form id="startExaminationForm">
+
+                        <label class="submission-declaration">
+
+                            <input type="checkbox"
+                                   id="examAcademicDeclaration"
+                                   required>
+
+                            I have read the examination instructions
+                            and agree to complete this assessment
+                            independently.
+
+                        </label>
+
+                        <div class="form-actions">
+
+                            <button type="submit"
+                                    class="primary-button compact-button">
+                                Start examination
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+
+                <!-- Active examination workspace -->
+
+                <section class="content-card"
+                         id="activeExaminationPanel"
+                         hidden>
+
+                    <div class="exam-workspace-header">
+
+                        <div>
+
+                            <span class="material-course-label"
+                                  id="activeExamCourse">
+                            </span>
+
+                            <h2 id="activeExamTitle"></h2>
+
+                        </div>
+
+                        <div class="exam-timer"
+                             id="examTimerContainer">
+
+                            <span>Time remaining</span>
+
+                            <strong id="examCountdown">
+                                00:00:00
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="exam-answer-progress">
+
+                        <p id="examAnswerProgressText">
+                            0 of 0 questions answered
+                        </p>
+
+                        <progress id="examAnswerProgress"
+                                  max="100"
+                                  value="0"
+                                  aria-label="Examination answer progress">
+                        </progress>
+
+                    </div>
+
+
+                    <div class="exam-workspace-grid">
+
+                        <aside class="exam-question-navigation">
+
+                            <h3>Questions</h3>
+
+                            <div id="examQuestionNavigation"
+                                 class="exam-question-buttons">
+                            </div>
+
+                            <div class="exam-navigation-legend">
+
+                                <p>
+                                    <span class="question-legend answered"></span>
+                                    Answered
+                                </p>
+
+                                <p>
+                                    <span class="question-legend unanswered"></span>
+                                    Unanswered
+                                </p>
+
+                            </div>
+
+                        </aside>
+
+
+                        <div class="exam-question-panel">
+
+                            <div class="notification-toolbar">
+
+                                <span id="examQuestionNumber"
+                                      class="muted">
+                                </span>
+
+                                <span id="examQuestionMarks"
+                                      class="material-course-label">
+                                </span>
+
+                            </div>
+
+                            <h3 id="examQuestionTitle"></h3>
+
+                            <p id="examQuestionType"
+                               class="muted">
+                            </p>
+
+                            <div id="examAnswerContainer"></div>
+
+                            <p id="examAutosaveStatus"
+                               class="exam-autosave-status"
+                               role="status">
+                                Answers are saved automatically.
+                            </p>
+
+                            <div class="exam-question-controls">
+
+                                <button type="button"
+                                        id="previousExamQuestion"
+                                        class="outline-button">
+                                    Previous question
+                                </button>
+
+                                <button type="button"
+                                        id="nextExamQuestion"
+                                        class="service-button">
+                                    Next question
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="exam-submit-section">
+
+                        <h3>Finish your examination</h3>
+
+                        <p>
+                            Review your answers before submitting.
+                            You cannot change your answers after
+                            submission.
+                        </p>
+
+                        <button type="button"
+                                id="submitExaminationButton"
+                                class="primary-button compact-button">
+                            Submit examination
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Examination submission receipt -->
+
+                <section class="content-card"
+                         id="examSubmissionReceiptPanel"
+                         hidden>
+
+                    <div class="notification-toolbar">
+
+                        <h2>Examination submission receipt</h2>
+
+                        <button type="button"
+                                id="closeExamSubmissionReceipt"
+                                class="outline-button">
+                            Close
+                        </button>
+
+                    </div>
+
+
+                    <div class="exam-confirmation-receipt">
+
+                        <h3>Examination submitted successfully</h3>
+
+                        <dl class="details-list">
+
+                            <div class="detail-row">
+
+                                <dt>Submission reference</dt>
+
+                                <dd id="examSubmissionReference"></dd>
+
+                            </div>
+
+                            <div class="detail-row">
+
+                                <dt>Student</dt>
+
+                                <dd id="examSubmissionStudent"></dd>
+
+                            </div>
+
+                            <div class="detail-row">
+
+                                <dt>Examination</dt>
+
+                                <dd id="examSubmissionTitle"></dd>
+
+                            </div>
+
+                            <div class="detail-row">
+
+                                <dt>Submitted on</dt>
+
+                                <dd id="examSubmissionDate"></dd>
+
+                            </div>
+
+                            <div class="detail-row">
+
+                                <dt>Questions answered</dt>
+
+                                <dd id="examSubmissionAnswered"></dd>
+
+                            </div>
+
+                            <div class="detail-row">
+
+                                <dt>Submission method</dt>
+
+                                <dd id="examSubmissionMethod"></dd>
+
+                            </div>
+
+                            <div class="detail-row">
+
+                                <dt>Assessment status</dt>
+
+                                <dd id="examSubmissionStatus"></dd>
+
+                            </div>
+
+                        </dl>
+
+                    </div>
+
+
+                    <div class="information-panel">
+
+                        <h3>What happens next?</h3>
+
+                        <p>
+                            Supported objective questions are
+                            marked automatically. Written answers
+                            are forwarded for academic review.
+                        </p>
+
+                        <p>
+                            Final results will become available
+                            after authorised review and publication.
+                        </p>
+
+                    </div>
+
+
+                    <div class="form-actions">
+
+                        <a href="../gradeMyStudent/results.html"
+                           class="service-button">
+                            My results
+                        </a>
+
+                        <button type="button"
+                                id="printExamSubmissionReceipt"
+                                class="outline-button">
+                            Print receipt
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <section class="privacy-notice">
+
+                    <h3>Prototype information</h3>
+
+                    <p>
+                        Examination answers, timers and submission
+                        records are maintained using browser storage.
+                        This prototype does not provide secure
+                        examination supervision or remote proctoring.
+                    </p>
+
+                </section>
+
+
+                <footer class="portal-footer">
+
+                    NordWest Business School · 2026–2027
+
+                    <br>
+
+                    Academic prototype · Fictional records
+
+                </footer>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,552 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Lecturer Dashboard | NordWest LMS</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <script src="../js/app.js" defer></script>
+</head>
+
+<body class="portal-page" data-role="lecturer">
+
+    <div class="portal-layout">
+
+        <!-- Sidebar navigation -->
+
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+
+                <div class="brand-name">
+                    NordWest
+                    <span class="brand-symbol">◆</span>
+                </div>
+
+                <div class="brand-subtitle">
+                    Business School
+                </div>
+
+            </div>
+
+            <p class="nav-heading">Lecturer portal</p>
+
+            <nav class="sidebar-nav"
+                 aria-label="Lecturer navigation">
+
+                <a href="lecturer-dashboard.html"
+                   class="active"
+                   aria-current="page">
+                    Dashboard
+                </a>
+
+                <p class="nav-heading">meetMyStudent</p>
+
+                <a href="../meetMyStudent/notifications.html">
+                    Notifications
+                </a>
+
+                <a href="../meetMyStudent/support.html">
+                    Academic support
+                </a>
+
+                <p class="nav-heading">teachMyStudent</p>
+
+                <a href="../teachMyStudent/manage-courses.html">
+                    Course management
+                </a>
+
+                <a href="../teachMyStudent/materials.html">
+                    Learning materials
+                </a>
+
+                <a href="../teachMyStudent/manage-assignments.html">
+                    Manage assignments
+                </a>
+
+                <a href="../teachMyStudent/online-classes.html">
+                    Online classes
+                </a>
+
+                <p class="nav-heading">testMyStudent</p>
+
+                <a href="../testMyStudent/manage-exams.html">
+                    Manage examinations
+                </a>
+
+                <p class="nav-heading">gradeMyStudent</p>
+
+                <a href="../gradeMyStudent/marking.html">
+                    Mark submissions
+                </a>
+
+                <a href="../gradeMyStudent/manage-grades.html">
+                    Manage grades
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                NordWest LMS<br>
+                Academic prototype
+            </div>
+
+        </aside>
+
+
+        <!-- Main lecturer dashboard -->
+
+        <main class="portal-main">
+
+            <header class="portal-header">
+
+                <div class="header-title">
+                    Lecturer Dashboard
+                </div>
+
+                <div class="header-account">
+
+                    <div class="user-avatar"
+                         aria-hidden="true">
+                        AM
+                    </div>
+
+                    <div class="account-details">
+
+                        <strong data-user-name>
+                            Anna Müller
+                        </strong>
+
+                        <span>Lecturer</span>
+
+                    </div>
+
+                    <button type="button"
+                            class="outline-button"
+                            data-logout>
+                        Sign out
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <div class="portal-content">
+
+                <!-- Welcome banner -->
+
+                <section class="welcome-banner">
+
+                    <p class="eyebrow">
+                        Your digital campus
+                    </p>
+
+                    <h1>
+                        Welcome,
+                        <span id="lecturerFirstName">Anna</span>!
+                    </h1>
+
+                    <p>
+                        Teaching and academic management
+                    </p>
+
+                    <p class="welcome-date"
+                       id="lecturerDashboardDate">
+                    </p>
+
+                </section>
+
+
+                <!-- Teaching statistics -->
+
+                <section class="stats-grid"
+                         aria-label="Teaching statistics">
+
+                    <a class="stat-card"
+                       href="../teachMyStudent/manage-courses.html">
+
+                        <span>Active courses</span>
+
+                        <strong id="lecturerCourseCount">2</strong>
+
+                        <small>Manage courses</small>
+
+                    </a>
+
+                    <a class="stat-card"
+                       href="../teachMyStudent/manage-courses.html">
+
+                        <span>Enrolled students</span>
+
+                        <strong id="lecturerStudentCount">1</strong>
+
+                        <small>View enrolments</small>
+
+                    </a>
+
+                    <a class="stat-card"
+                       href="../gradeMyStudent/marking.html">
+
+                        <span>Submissions to mark</span>
+
+                        <strong id="pendingMarkingCount">1</strong>
+
+                        <small>Review submissions</small>
+
+                    </a>
+
+                    <a class="stat-card"
+                       href="../testMyStudent/manage-exams.html">
+
+                        <span>Upcoming examinations</span>
+
+                        <strong id="lecturerExamCount">2</strong>
+
+                        <small>Manage examinations</small>
+
+                    </a>
+
+                </section>
+
+
+                <!-- Four LMS service areas -->
+
+                <h2 class="section-heading">
+                    Your teaching services
+                </h2>
+
+                <section class="services-grid">
+
+                    <article class="service-card">
+
+                        <div class="service-icon">01</div>
+
+                        <h3>meetMyStudent</h3>
+
+                        <p>
+                            View academic notifications,
+                            access support and stay informed
+                            about important student activities.
+                        </p>
+
+                        <a class="service-button"
+                           href="../meetMyStudent/notifications.html">
+                            Open service →
+                        </a>
+
+                    </article>
+
+                    <article class="service-card">
+
+                        <div class="service-icon">02</div>
+
+                        <h3>teachMyStudent</h3>
+
+                        <p>
+                            Manage courses, student enrolments,
+                            learning materials, assignments
+                            and online teaching sessions.
+                        </p>
+
+                        <a class="service-button"
+                           href="../teachMyStudent/manage-courses.html">
+                            Open service →
+                        </a>
+
+                    </article>
+
+                    <article class="service-card">
+
+                        <div class="service-icon">03</div>
+
+                        <h3>testMyStudent</h3>
+
+                        <p>
+                            Create examinations, manage
+                            assessment questions and review
+                            examination arrangements.
+                        </p>
+
+                        <a class="service-button"
+                           href="../testMyStudent/manage-exams.html">
+                            Open service →
+                        </a>
+
+                    </article>
+
+                    <article class="service-card">
+
+                        <div class="service-icon">04</div>
+
+                        <h3>gradeMyStudent</h3>
+
+                        <p>
+                            Review student submissions,
+                            assess academic work and prepare
+                            grades for approval and publication.
+                        </p>
+
+                        <a class="service-button"
+                           href="../gradeMyStudent/marking.html">
+                            Open service →
+                        </a>
+
+                    </article>
+
+                </section>
+
+
+                <!-- Lecturer activities -->
+
+                <section class="dashboard-columns">
+
+                    <article class="content-card">
+
+                        <h2>Upcoming teaching activities</h2>
+
+                        <div class="activity-item">
+
+                            <div class="date-block">
+                                <strong>12</strong>
+                                <span>JAN</span>
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    Digital Strategy Seminar
+                                </strong>
+
+                                <p class="muted">
+                                    DIG102 · Online class
+                                </p>
+
+                                <span class="status-label">
+                                    Scheduled
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <div class="activity-item">
+
+                            <div class="date-block">
+                                <strong>15</strong>
+                                <span>JAN</span>
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    Management Case Study
+                                </strong>
+
+                                <p class="muted">
+                                    BUS101 · Assignment deadline
+                                </p>
+
+                                <span class="status-label pending">
+                                    Awaiting deadline
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <div class="activity-item">
+
+                            <div class="date-block">
+                                <strong>22</strong>
+                                <span>JAN</span>
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    Business Management Exam
+                                </strong>
+
+                                <p class="muted">
+                                    BUS101 · Examination
+                                </p>
+
+                                <span class="status-label">
+                                    Scheduled
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <a class="text-link"
+                           href="../teachMyStudent/online-classes.html">
+                            View teaching schedule →
+                        </a>
+
+                    </article>
+
+
+                    <!-- Academic actions -->
+
+                    <article class="content-card">
+
+                        <h2>Actions requiring attention</h2>
+
+                        <div class="notification-item">
+
+                            <strong>
+                                Submission awaiting review
+                            </strong>
+
+                            <p>
+                                One student submission is
+                                awaiting academic assessment.
+                            </p>
+
+                            <a class="text-link"
+                               href="../gradeMyStudent/marking.html">
+                                Review submission →
+                            </a>
+
+                        </div>
+
+                        <div class="notification-item">
+
+                            <strong>
+                                Examination preparation
+                            </strong>
+
+                            <p>
+                                Review examination questions
+                                and confirm assessment settings.
+                            </p>
+
+                            <a class="text-link"
+                               href="../testMyStudent/manage-exams.html">
+                                Manage examinations →
+                            </a>
+
+                        </div>
+
+                        <div class="notification-item">
+
+                            <strong>
+                                Learning materials
+                            </strong>
+
+                            <p>
+                                Ensure course materials are
+                                available to enrolled students.
+                            </p>
+
+                            <a class="text-link"
+                               href="../teachMyStudent/materials.html">
+                                Manage materials →
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                </section>
+
+
+                <!-- Assigned courses -->
+
+                <h2 class="section-heading">
+                    Your assigned courses
+                </h2>
+
+                <section class="services-grid">
+
+                    <article class="service-card">
+
+                        <span class="course-code">
+                            BUS101
+                        </span>
+
+                        <h3>Business Management</h3>
+
+                        <p>
+                            BSc Business Management
+                            · Semester 1
+                        </p>
+
+                        <div class="lecturer-course-meta">
+
+                            <span>1 enrolled student</span>
+
+                            <span class="status-label active-status">
+                                Active
+                            </span>
+
+                        </div>
+
+                        <a class="service-button"
+                           href="../teachMyStudent/manage-courses.html">
+                            Manage course →
+                        </a>
+
+                    </article>
+
+                    <article class="service-card">
+
+                        <span class="course-code">
+                            DIG102
+                        </span>
+
+                        <h3>Digital Transformation</h3>
+
+                        <p>
+                            BSc Business Management
+                            · Semester 1
+                        </p>
+
+                        <div class="lecturer-course-meta">
+
+                            <span>1 enrolled student</span>
+
+                            <span class="status-label active-status">
+                                Active
+                            </span>
+
+                        </div>
+
+                        <a class="service-button"
+                           href="../teachMyStudent/manage-courses.html">
+                            Manage course →
+                        </a>
+
+                    </article>
+
+                </section>
+
+
+                <footer class="portal-footer">
+
+                    NordWest Business School · 2026–2027
+
+                    <br>
+
+                    Academic prototype · Fictional records
+
+                </footer>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>
